@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phiếu Bài Tập Tiếng Anh Tuần 12 - Unit 7 (Lesson 2 & 3)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-sky-100 via-blue-50 to-amber-100 text-slate-800 min-h-screen py-6 px-3 sm:px-6 pb-20">
+  <div class="max-w-4xl mx-auto">
+    <!-- HEADER FORM -->
+    <div id="topHeader" class="bg-white rounded-2xl p-6 sm:p-8 shadow-lg border-t-8 border-blue-600 mb-6">
+      <div class="text-center mb-6">
+        <span class="inline-flex items-center gap-1.5 bg-blue-50 text-blue-700 border border-blue-200 font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full mb-3">
+          📚 TIẾNG ANH LỚP 4 • GLOBAL SUCCESS
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-black text-blue-700 uppercase tracking-tight mb-1">
+          PHIẾU BÀI TẬP TUẦN 12
+        </h1>
+        <p class="text-base sm:text-lg font-semibold text-slate-600">
+          Unit 7: Our timetables – Lesson 2 &amp; Lesson 3
+        </p>
+      </div>
+
+      <!-- Khung nhập thông tin học sinh (Chỉ giữ Khối 4) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 sm:p-5 rounded-xl border border-slate-200">
+        <div class="sm:col-span-2">
+          <label for="studentName" class="block font-bold text-sm text-slate-700 mb-1.5">
+            Họ và tên học sinh <span class="text-red-600">*</span>
+          </label>
+          <input
+            type="text"
+            id="studentName"
+            placeholder="Nhập đầy đủ họ và tên của em..."
+            class="w-full px-4 py-2.5 text-base bg-white border-2 border-slate-300 rounded-xl focus:border-blue-600 focus:ring-4 focus:ring-blue-100 outline-none transition"
+          />
+        </div>
+        <div>
+          <label for="studentClass" class="block font-bold text-sm text-slate-700 mb-1.5">
+            Lớp <span class="text-red-600">*</span>
+          </label>
+          <select
+            id="studentClass"
+            class="w-full px-4 py-2.5 text-base bg-white border-2 border-slate-300 rounded-xl focus:border-blue-600 focus:ring-4 focus:ring-blue-100 outline-none transition cursor-pointer"
+          >
+            <option value="">-- Chọn lớp --</option>
+            <option value="4/1">4/1</option>
+            <option value="4/2">4/2</option>
+            <option value="4/3">4/3</option>
+            <option value="4/4">4/4</option>
+            <option value="4/5">4/5</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Thanh trạng thái đồng bộ (ẩn trên giao diện học sinh) -->
+      <div class="hidden mt-3 flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <span class="inline-flex items-center gap-1.5 font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Hệ thống chấm điểm &amp; lưu tự động Google Sheets đã sẵn sàng
+        </span>
+        <span id="cheatBadge" class="hidden font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
+          ⚠️ Số lần rời màn hình: <span id="cheatCountText">0</span>
+        </span>
+      </div>
+
+      <div id="errorBanner" class="hidden mt-4 bg-red-50 text-red-700 border-2 border-red-200 px-4 py-3 rounded-xl font-bold text-sm sm:text-base animate-pop"></div>
+    </div>
+
+    <!-- SUMMARY RESULT CARD -->
+    <div id="resultCard" class="hidden bg-white rounded-2xl p-6 sm:p-8 mb-6 border-4 border-emerald-500 shadow-xl text-center animate-pop">
+      <h2 class="text-xl sm:text-2xl font-black text-emerald-600 uppercase mb-4">
+        🎉 KẾT QUẢ BÀI LÀM CỦA EM 🎉
+      </h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="text-xs font-semibold text-slate-500">Họ và tên</div>
+          <div id="resName" class="text-base sm:text-lg font-extrabold text-slate-800 mt-1 truncate">-</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="text-xs font-semibold text-slate-500">Lớp</div>
+          <div id="resClass" class="text-base sm:text-lg font-extrabold text-slate-800 mt-1">-</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="text-xs font-semibold text-slate-500">Số câu đúng</div>
+          <div id="resCorrect" class="text-base sm:text-lg font-extrabold text-slate-800 mt-1">0 / 20</div>
+        </div>
+        <div class="bg-red-50 border border-red-200 rounded-xl p-3">
+          <div class="text-xs font-semibold text-red-600">Tổng điểm</div>
+          <div id="resScore" class="text-xl sm:text-2xl font-black text-red-600 mt-0.5">0.0</div>
+        </div>
+      </div>
+      <div id="resPraise" class="bg-amber-50 text-amber-900 font-bold text-base sm:text-lg px-4 py-3 rounded-xl border-2 border-dashed border-amber-400 mb-3"></div>
+      <div id="syncStatusBox" class="text-sm font-semibold px-4 py-2 rounded-lg bg-blue-50 text-blue-700 border border-blue-200">
+        ⏳ Đang gửi kết quả lên hệ thống Google Sheets...
+      </div>
+    </div>
+
+    <!-- QUIZ BODY -->
+    <form id="quizForm" onsubmit="return false;">
+      <!-- PART 1 -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 mb-6 shadow-md">
+        <div class="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-4 py-3 rounded-xl text-base sm:text-lg font-extrabold mb-2">
+          PART 1: MCQ &amp; KHOANH CHỌN (5 câu)
+        </div>
+        <p class="text-slate-500 italic text-sm sm:text-base mb-4">
+          Bấm chọn đáp án đúng nhất (A, B, C hoặc D) để hoàn thành câu.
+        </p>
+
+        <!-- Q1 -->
+        <div id="box-q1" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 mb-3">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 1</span>
+            Choose the word whose underlined part is pronounced differently from the others:
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q1" value="A" class="w-4 h-4 accent-blue-600" /> A. Vietname<u>se</u>
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q1" value="B" class="w-4 h-4 accent-blue-600" /> B. scien<u>ce</u>
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q1" value="C" class="w-4 h-4 accent-blue-600" /> C. mu<u>s</u>ic
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q1" value="D" class="w-4 h-4 accent-blue-600" /> D. <u>s</u>ubject
+            </label>
+          </div>
+          <div id="fb-q1" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div id="box-q2" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 mb-3">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 2</span>
+            A: "________ do you have art?" – B: "I have it on Thursdays."
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q2" value="A" class="w-4 h-4 accent-blue-600" /> A. What
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q2" value="B" class="w-4 h-4 accent-blue-600" /> B. When
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q2" value="C" class="w-4 h-4 accent-blue-600" /> C. Where
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q2" value="D" class="w-4 h-4 accent-blue-600" /> D. Who
+            </label>
+          </div>
+          <div id="fb-q2" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div id="box-q3" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 mb-3">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 3</span>
+            I have history and geography ________ Wednesdays and Fridays.
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q3" value="A" class="w-4 h-4 accent-blue-600" /> A. in
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q3" value="B" class="w-4 h-4 accent-blue-600" /> B. at
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q3" value="C" class="w-4 h-4 accent-blue-600" /> C. on
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q3" value="D" class="w-4 h-4 accent-blue-600" /> D. to
+            </label>
+          </div>
+          <div id="fb-q3" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Q4 -->
+        <div id="box-q4" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 mb-3">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 4</span>
+            A: "What subjects do you have today?" – B: "________"
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q4" value="A" class="w-4 h-4 accent-blue-600" /> A. I have it on Mondays.
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q4" value="B" class="w-4 h-4 accent-blue-600" /> B. I like music very much.
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q4" value="C" class="w-4 h-4 accent-blue-600" /> C. It's Tuesday today.
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q4" value="D" class="w-4 h-4 accent-blue-600" /> D. I have Vietnamese, maths and science.
+            </label>
+          </div>
+          <div id="fb-q4" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Q5 -->
+        <div id="box-q5" class="question-box border-2 border-slate-200 rounded-xl p-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 mb-3">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 5</span>
+            I go to school from Mondays to Fridays. I have maths ________ school day.
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q5" value="A" class="w-4 h-4 accent-blue-600" /> A. every
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q5" value="B" class="w-4 h-4 accent-blue-600" /> B. today
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q5" value="C" class="w-4 h-4 accent-blue-600" /> C. on
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q5" value="D" class="w-4 h-4 accent-blue-600" /> D. from
+            </label>
+          </div>
+          <div id="fb-q5" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+      </div>
+
+      <!-- PART 2 -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 mb-6 shadow-md">
+        <div class="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-4 py-3 rounded-xl text-base sm:text-lg font-extrabold mb-2">
+          PART 2: READING &amp; CHỌN ĐÁP ÁN (5 câu)
+        </div>
+        <p class="text-slate-500 italic text-sm sm:text-base mb-4">
+          Đọc kỹ đoạn văn sau và chọn đáp án đúng từ menu xổ xuống cho mỗi câu hỏi.
+        </p>
+
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-xl p-4 sm:p-5 text-base leading-relaxed text-slate-800 mb-5">
+          Hello! My name is Minh. I go to school from Mondays to Fridays. I have Vietnamese and maths every school day. I have English on Mondays, Thursdays and Fridays. I have science on Wednesdays and Thursdays. On Tuesdays, I have music. I don't have art or history and geography today because it is Tuesday. I like music very much because I can sing many English and Vietnamese songs with my friends.
+        </div>
+
+        <!-- Q6 -->
+        <div id="box-q6" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 leading-loose">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 6</span>
+            Minh goes to school from
+            <select id="q6" class="px-3 py-1.5 text-sm sm:text-base font-bold text-blue-700 border-2 border-blue-500 rounded-lg bg-blue-50 cursor-pointer outline-none mx-1">
+              <option value="">-- Chọn --</option>
+              <option value="Mondays">Mondays</option>
+              <option value="Tuesdays">Tuesdays</option>
+              <option value="Wednesdays">Wednesdays</option>
+            </select>
+            to Fridays.
+          </div>
+          <div id="fb-q6" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Q7 -->
+        <div id="box-q7" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 leading-loose">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 7</span>
+            He has
+            <select id="q7" class="px-3 py-1.5 text-sm sm:text-base font-bold text-blue-700 border-2 border-blue-500 rounded-lg bg-blue-50 cursor-pointer outline-none mx-1">
+              <option value="">-- Chọn --</option>
+              <option value="Vietnamese and English">Vietnamese and English</option>
+              <option value="Vietnamese and maths">Vietnamese and maths</option>
+              <option value="science and music">science and music</option>
+            </select>
+            every school day.
+          </div>
+          <div id="fb-q7" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Q8 -->
+        <div id="box-q8" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 leading-loose">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 8</span>
+            When does Minh have English? &rarr;
+            <select id="q8" class="px-3 py-1.5 text-sm sm:text-base font-bold text-blue-700 border-2 border-blue-500 rounded-lg bg-blue-50 cursor-pointer outline-none mx-1">
+              <option value="">-- Chọn đáp án --</option>
+              <option value="On Mondays, Wednesdays and Fridays">On Mondays, Wednesdays and Fridays</option>
+              <option value="On Mondays, Thursdays and Fridays">On Mondays, Thursdays and Fridays</option>
+              <option value="On Tuesdays and Thursdays">On Tuesdays and Thursdays</option>
+            </select>
+          </div>
+          <div id="fb-q8" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Q9 -->
+        <div id="box-q9" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 leading-loose">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 9</span>
+            Does Minh have science on Wednesdays? &rarr;
+            <select id="q9" class="px-3 py-1.5 text-sm sm:text-base font-bold text-blue-700 border-2 border-blue-500 rounded-lg bg-blue-50 cursor-pointer outline-none mx-1">
+              <option value="">-- Chọn đáp án --</option>
+              <option value="Yes, he does.">Yes, he does.</option>
+              <option value="No, he doesn't.">No, he doesn't.</option>
+              <option value="He has it on Tuesdays.">He has it on Tuesdays.</option>
+            </select>
+          </div>
+          <div id="fb-q9" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Q10 -->
+        <div id="box-q10" class="question-box border-2 border-slate-200 rounded-xl p-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 leading-loose">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 10</span>
+            What subject does Minh like very much? &rarr;
+            <select id="q10" class="px-3 py-1.5 text-sm sm:text-base font-bold text-blue-700 border-2 border-blue-500 rounded-lg bg-blue-50 cursor-pointer outline-none mx-1">
+              <option value="">-- Chọn --</option>
+              <option value="science">science</option>
+              <option value="art">art</option>
+              <option value="music">music</option>
+            </select>
+          </div>
+          <div id="fb-q10" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+      </div>
+
+      <!-- PART 3 -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 mb-6 shadow-md">
+        <div class="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-4 py-3 rounded-xl text-base sm:text-lg font-extrabold mb-4">
+          PART 3: WRITING &amp; ĐIỀN KHUYẾT (10 câu)
+        </div>
+
+        <h3 class="text-base sm:text-lg font-extrabold text-blue-800 pb-2 mb-4 border-b-2 border-dashed border-slate-300">
+          A. Bấm vào các từ gợi ý để sắp xếp thành câu hoàn chỉnh (Bấm vào từ trong khung kết quả để trả lại):
+        </h3>
+        <div id="orderingContainer" class="mb-6"></div>
+
+        <h3 class="text-base sm:text-lg font-extrabold text-blue-800 pb-2 mb-4 border-b-2 border-dashed border-slate-300">
+          B. Chọn từ thích hợp từ menu xổ xuống để hoàn thành mỗi câu sau:
+        </h3>
+        <div class="flex flex-wrap justify-center gap-2.5 bg-emerald-50 border-2 border-emerald-300 p-3.5 rounded-xl mb-5">
+          <span class="bg-emerald-600 text-white font-bold px-3.5 py-1 rounded-full text-sm">subjects</span>
+          <span class="bg-emerald-600 text-white font-bold px-3.5 py-1 rounded-full text-sm">on</span>
+          <span class="bg-emerald-600 text-white font-bold px-3.5 py-1 rounded-full text-sm">When</span>
+          <span class="bg-emerald-600 text-white font-bold px-3.5 py-1 rounded-full text-sm">have</span>
+          <span class="bg-emerald-600 text-white font-bold px-3.5 py-1 rounded-full text-sm">every</span>
+        </div>
+
+        <!-- Q16 -->
+        <div id="box-q16" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 leading-loose">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 16</span>
+            What
+            <select id="q16" class="px-3 py-1.5 text-sm sm:text-base font-bold text-blue-700 border-2 border-blue-500 rounded-lg bg-blue-50 cursor-pointer outline-none mx-1">
+              <option value="">-- Chọn từ --</option>
+              <option value="subjects">subjects</option>
+              <option value="on">on</option>
+              <option value="When">When</option>
+              <option value="have">have</option>
+              <option value="every">every</option>
+            </select>
+            do you have today? – I have art and English.
+          </div>
+          <div id="fb-q16" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Q17 -->
+        <div id="box-q17" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 leading-loose">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 17</span>
+            <select id="q17" class="px-3 py-1.5 text-sm sm:text-base font-bold text-blue-700 border-2 border-blue-500 rounded-lg bg-blue-50 cursor-pointer outline-none mx-1">
+              <option value="">-- Chọn từ --</option>
+              <option value="subjects">subjects</option>
+              <option value="on">on</option>
+              <option value="When">When</option>
+              <option value="have">have</option>
+              <option value="every">every</option>
+            </select>
+            do you have history and geography? – I have it on Wednesdays.
+          </div>
+          <div id="fb-q17" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Q18 -->
+        <div id="box-q18" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 leading-loose">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 18</span>
+            We
+            <select id="q18" class="px-3 py-1.5 text-sm sm:text-base font-bold text-blue-700 border-2 border-blue-500 rounded-lg bg-blue-50 cursor-pointer outline-none mx-1">
+              <option value="">-- Chọn từ --</option>
+              <option value="subjects">subjects</option>
+              <option value="on">on</option>
+              <option value="When">When</option>
+              <option value="have">have</option>
+              <option value="every">every</option>
+            </select>
+            science and Vietnamese today.
+          </div>
+          <div id="fb-q18" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Q19 -->
+        <div id="box-q19" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 leading-loose">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 19</span>
+            She has music
+            <select id="q19" class="px-3 py-1.5 text-sm sm:text-base font-bold text-blue-700 border-2 border-blue-500 rounded-lg bg-blue-50 cursor-pointer outline-none mx-1">
+              <option value="">-- Chọn từ --</option>
+              <option value="subjects">subjects</option>
+              <option value="on">on</option>
+              <option value="When">When</option>
+              <option value="have">have</option>
+              <option value="every">every</option>
+            </select>
+            Tuesdays.
+          </div>
+          <div id="fb-q19" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Q20 -->
+        <div id="box-q20" class="question-box border-2 border-slate-200 rounded-xl p-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 leading-loose">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 20</span>
+            I have Vietnamese
+            <select id="q20" class="px-3 py-1.5 text-sm sm:text-base font-bold text-blue-700 border-2 border-blue-500 rounded-lg bg-blue-50 cursor-pointer outline-none mx-1">
+              <option value="">-- Chọn từ --</option>
+              <option value="subjects">subjects</option>
+              <option value="on">on</option>
+              <option value="When">When</option>
+              <option value="have">have</option>
+              <option value="every">every</option>
+            </select>
+            school day.
+          </div>
+          <div id="fb-q20" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="flex flex-wrap justify-center gap-4 mt-8">
+        <button
+          type="button"
+          id="btnSubmit"
+          onclick="submitQuiz()"
+          class="px-10 py-4 text-lg font-extrabold text-white uppercase tracking-wide rounded-2xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-700 hover:to-green-700 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          NỘP BÀI
+        </button>
+        <button
+          type="button"
+          id="btnExit"
+          onclick="exitQuiz()"
+          class="hidden px-10 py-4 text-lg font-extrabold text-white uppercase tracking-wide rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition cursor-pointer"
+        >
+          THOÁT
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Link Google Apps Script Web App cố định
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxrUVyIM0uLNKIGbONxeSMay1PZUET03ku57Cj0lkux47lvpERpPX3BtMnBWJ9jXpee/exec";
+    const EXAM_TITLE = "Phiếu Bài Tập Tuần 12 - Unit 7 (Lesson 2 & 3)";
+
+    // Theo dõi thời gian & giám sát rời tab
+    const startTimeMs = Date.now();
+    let cheatViolations = 0;
+    const cheatLogs = [];
+    let isSubmitted = false;
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && !isSubmitted) {
+        cheatViolations++;
+        const timeStr = new Date().toLocaleTimeString("vi-VN");
+        cheatLogs.push(`Rời màn hình lúc ${timeStr}`);
+        const badge = document.getElementById("cheatBadge");
+        const countText = document.getElementById("cheatCountText");
+        if (badge && countText) {
+          badge.classList.remove("hidden");
+          countText.textContent = cheatViolations;
+        }
+      }
+    });
+
+    // Dữ liệu câu hỏi sắp xếp từ (Q11 - Q15)
+    const orderingQuestions = [
+      {
+        id: "q11",
+        num: 11,
+        prompt: "Sắp xếp từ: do / have / What / today / you / subjects / ?",
+        words: ["do", "have", "What", "today", "you", "subjects", "?"],
+        answer: "What subjects do you have today ?",
+        displayAnswer: "What subjects do you have today?",
+        explanation: "Mẫu câu hỏi hôm nay bạn có những môn học gì: What subjects do you have today?"
+      },
+      {
+        id: "q12",
+        num: 12,
+        prompt: "Sắp xếp từ: have / on / I / music / Tuesdays / .",
+        words: ["have", "on", "I", "music", "Tuesdays", "."],
+        answer: "I have music on Tuesdays .",
+        displayAnswer: "I have music on Tuesdays.",
+        explanation: "Cấu trúc trả lời có môn gì vào thứ mấy: I have + môn học + on + thứ (số nhiều)."
+      },
+      {
+        id: "q13",
+        num: 13,
+        prompt: "Sắp xếp từ: you / When / science / have / do / ?",
+        words: ["you", "When", "science", "have", "do", "?"],
+        answer: "When do you have science ?",
+        displayAnswer: "When do you have science?",
+        explanation: "Mẫu câu hỏi khi nào bạn có môn Khoa học: When do you have science?"
+      },
+      {
+        id: "q14",
+        num: 14,
+        prompt: "Sắp xếp từ: has / every / Vietnamese / school / He / day / .",
+        words: ["has", "every", "Vietnamese", "school", "He", "day", "."],
+        answer: "He has Vietnamese every school day .",
+        displayAnswer: "He has Vietnamese every school day.",
+        explanation: "Chủ ngữ ngôi thứ ba số ít 'He' đi với động từ 'has' và cụm 'every school day'."
+      },
+      {
+        id: "q15",
+        num: 15,
+        prompt: "Sắp xếp từ: and / have / on / They / English / Fridays / Mondays / .",
+        words: ["and", "have", "on", "They", "English", "Fridays", "Mondays", "."],
+        answer: "They have English on Mondays and Fridays .",
+        altAnswer: "They have English on Fridays and Mondays .",
+        displayAnswer: "They have English on Mondays and Fridays.",
+        explanation: "Cấu trúc: They have + môn học + on + các thứ trong tuần."
+      }
+    ];
+
+    // Đáp án chi tiết cho Q1 - Q10 và Q16 - Q20
+    const answerKey = {
+      q1: {
+        prompt: "Choose the word whose underlined part is pronounced differently: Vietnamese / science / music / subject",
+        ans: "C",
+        display: "C. music",
+        exp: "Chữ 's' trong từ 'music' phát âm là /z/, trong khi Vietnamese, science, subject phát âm là /s/."
+      },
+      q2: {
+        prompt: "A: '________ do you have art?' – B: 'I have it on Thursdays.'",
+        ans: "B",
+        display: "B. When",
+        exp: "Câu trả lời chỉ thời gian (on Thursdays) nên dùng từ để hỏi 'When' (Khi nào)."
+      },
+      q3: {
+        prompt: "I have history and geography ________ Wednesdays and Fridays.",
+        ans: "C",
+        display: "C. on",
+        exp: "Dùng giới từ 'on' đứng trước các thứ trong tuần (Wednesdays and Fridays)."
+      },
+      q4: {
+        prompt: "A: 'What subjects do you have today?' – B: '________'",
+        ans: "D",
+        display: "D. I have Vietnamese, maths and science.",
+        exp: "Câu hỏi 'What subjects do you have today?' hỏi về các môn học hôm nay nên trả lời tên các môn học."
+      },
+      q5: {
+        prompt: "I go to school from Mondays to Fridays. I have maths ________ school day.",
+        ans: "A",
+        display: "A. every",
+        exp: "Cụm từ cố định 'every school day' có nghĩa là mỗi ngày đi học."
+      },
+      q6: {
+        prompt: "Minh goes to school from ________ to Fridays.",
+        ans: "Mondays",
+        display: "Mondays",
+        exp: "Theo thông tin bài đọc: 'I go to school from Mondays to Fridays.'"
+      },
+      q7: {
+        prompt: "He has ________ every school day.",
+        ans: "Vietnamese and maths",
+        display: "Vietnamese and maths",
+        exp: "Theo thông tin bài đọc: 'I have Vietnamese and maths every school day.'"
+      },
+      q8: {
+        prompt: "When does Minh have English?",
+        ans: "On Mondays, Thursdays and Fridays",
+        display: "On Mondays, Thursdays and Fridays",
+        exp: "Theo thông tin bài đọc: 'I have English on Mondays, Thursdays and Fridays.'"
+      },
+      q9: {
+        prompt: "Does Minh have science on Wednesdays?",
+        ans: "Yes, he does.",
+        display: "Yes, he does.",
+        exp: "Theo thông tin bài đọc: 'I have science on Wednesdays and Thursdays.' nên câu trả lời là Yes, he does."
+      },
+      q10: {
+        prompt: "What subject does Minh like very much?",
+        ans: "music",
+        display: "music",
+        exp: "Theo thông tin bài đọc: 'I like music very much.'"
+      },
+      q16: {
+        prompt: "What ________ do you have today? – I have art and English.",
+        ans: "subjects",
+        display: "subjects",
+        exp: "Cụm từ hỏi 'What subjects...' (Những môn học gì)."
+      },
+      q17: {
+        prompt: "________ do you have history and geography? – I have it on Wednesdays.",
+        ans: "When",
+        display: "When",
+        exp: "Từ để hỏi thời gian 'When' (Khi nào) phù hợp với câu trả lời 'on Wednesdays'."
+      },
+      q18: {
+        prompt: "We ________ science and Vietnamese today.",
+        ans: "have",
+        display: "have",
+        exp: "Chủ ngữ 'We' đi với động từ nguyên mẫu 'have'."
+      },
+      q19: {
+        prompt: "She has music ________ Tuesdays.",
+        ans: "on",
+        display: "on",
+        exp: "Giới từ 'on' đứng trước thứ trong tuần (Tuesdays)."
+      },
+      q20: {
+        prompt: "I have Vietnamese ________ school day.",
+        ans: "every",
+        display: "every",
+        exp: "Cụm từ cố định 'every school day' (mỗi ngày đi học)."
+      }
+    };
+
+    // Khởi tạo giao diện câu hỏi sắp xếp từ
+    function renderOrderingQuestions() {
+      const container = document.getElementById("orderingContainer");
+      container.innerHTML = "";
+
+      orderingQuestions.forEach((q) => {
+        const box = document.createElement("div");
+        box.className = "question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition";
+        box.id = `box-${q.id}`;
+
+        const title = document.createElement("div");
+        title.className = "font-bold text-base sm:text-lg text-slate-900 mb-3";
+        title.innerHTML = `<span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question ${q.num}</span> Sắp xếp các từ sau thành câu đúng:`;
+
+        const dropzone = document.createElement("div");
+        dropzone.className = "min-h-[52px] border-2 border-dashed border-blue-400 bg-slate-50 rounded-xl p-2.5 flex flex-wrap gap-2 items-center mb-3";
+        dropzone.id = `drop-${q.id}`;
+
+        const placeholder = document.createElement("span");
+        placeholder.className = "text-slate-400 text-sm italic placeholder-hint";
+        placeholder.textContent = "Bấm vào các từ bên dưới để xếp thành câu hoàn chỉnh...";
+        dropzone.appendChild(placeholder);
+
+        const pool = document.createElement("div");
+        pool.className = "flex flex-wrap gap-2";
+        pool.id = `pool-${q.id}`;
+
+        q.words.forEach((word, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "word-chip bg-indigo-50 text-indigo-900 border-2 border-indigo-300 rounded-xl px-3.5 py-1.5 text-sm sm:text-base font-bold cursor-pointer hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition select-none";
+          btn.textContent = word;
+          btn.dataset.word = word;
+          btn.dataset.idx = idx;
+
+          btn.addEventListener("click", () => {
+            if (isSubmitted) return;
+            if (btn.parentElement === pool) {
+              dropzone.appendChild(btn);
+              btn.classList.remove("bg-indigo-50", "text-indigo-900", "border-indigo-300");
+              btn.classList.add("bg-blue-600", "text-white", "border-blue-700");
+            } else {
+              pool.appendChild(btn);
+              btn.classList.remove("bg-blue-600", "text-white", "border-blue-700");
+              btn.classList.add("bg-indigo-50", "text-indigo-900", "border-indigo-300");
+            }
+            const hasWords = dropzone.querySelectorAll("button.word-chip").length > 0;
+            placeholder.style.display = hasWords ? "none" : "inline";
+          });
+
+          pool.appendChild(btn);
+        });
+
+        const fb = document.createElement("div");
+        fb.className = "hidden mt-3 p-3 rounded-xl text-sm leading-relaxed";
+        fb.id = `fb-${q.id}`;
+
+        box.appendChild(title);
+        box.appendChild(dropzone);
+        box.appendChild(pool);
+        box.appendChild(fb);
+        container.appendChild(box);
+      });
+    }
+
+    function showError(msg) {
+      const errorBanner = document.getElementById("errorBanner");
+      errorBanner.textContent = msg;
+      errorBanner.classList.remove("hidden");
+      document.getElementById("topHeader").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function formatDuration(ms) {
+      const totalSec = Math.max(1, Math.floor(ms / 1000));
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${mins} phút ${secs} giây`;
+    }
+
+    // Xử lý NỘP BÀI (Kiểm tra trùng -> Chấm điểm -> Gửi lên Google Sheets)
+    async function submitQuiz() {
+      if (isSubmitted) return;
+
+      const nameInput = document.getElementById("studentName");
+      const classSelect = document.getElementById("studentClass");
+      const errorBanner = document.getElementById("errorBanner");
+      const btnSubmit = document.getElementById("btnSubmit");
+
+      const studentName = nameInput.value.trim();
+      const studentClass = classSelect.value;
+
+      if (!studentName || !studentClass) {
+        showError("⚠️ Em vui lòng nhập đầy đủ 'Họ và tên học sinh' và chọn 'Lớp' trước khi nộp bài nhé!");
+        if (!studentName) nameInput.focus();
+        else classSelect.focus();
+        return;
+      }
+
+      errorBanner.classList.add("hidden");
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = "ĐANG KIỂM TRA...";
+
+      // Bước 1: Kiểm tra học sinh đã nộp bài trước đó trên Google Sheets chưa
+      try {
+        const checkUrl = `${SCRIPT_URL}?action=check&name=${encodeURIComponent(studentName)}&class=${encodeURIComponent(studentClass)}`;
+        const checkRes = await fetch(checkUrl, { method: "GET" });
+        const checkData = await checkRes.json();
+        if (checkData && checkData.status === "exists") {
+          btnSubmit.disabled = false;
+          btnSubmit.textContent = "NỘP BÀI";
+          showError(`🚫 Em "${studentName}" (Lớp ${studentClass}) đã nộp bài trước đó trên hệ thống rồi! Mỗi học sinh chỉ được nộp bài 1 lần.`);
+          return;
+        }
+      } catch (errCheck) {
+        // Nếu mạng yếu không gọi được GET check, vẫn cho phép nộp bài bình thường
+      }
+
+      // Bước 2: Tiến hành chấm điểm 20 câu
+      isSubmitted = true;
+      let correctCount = 0;
+      const detailsList = [];
+
+      // Chấm Q1 - Q5 (Radio)
+      for (let i = 1; i <= 5; i++) {
+        const qKey = `q${i}`;
+        const selected = document.querySelector(`input[name="${qKey}"]:checked`);
+        const userVal = selected ? selected.value : "";
+        const isCorrect = userVal === answerKey[qKey].ans;
+        if (isCorrect) correctCount++;
+
+        markQuestion(qKey, isCorrect, answerKey[qKey].display, answerKey[qKey].exp);
+        detailsList.push({
+          questionPrompt: answerKey[qKey].prompt,
+          studentAnswer: userVal || "Chưa trả lời",
+          correctAnswer: answerKey[qKey].display,
+          isCorrect: isCorrect
+        });
+      }
+
+      // Chấm Q6 - Q10 (Reading Select)
+      for (let i = 6; i <= 10; i++) {
+        const qKey = `q${i}`;
+        const el = document.getElementById(qKey);
+        const userVal = el.value;
+        const isCorrect = userVal === answerKey[qKey].ans;
+        if (isCorrect) correctCount++;
+
+        markQuestion(qKey, isCorrect, answerKey[qKey].display, answerKey[qKey].exp);
+        detailsList.push({
+          questionPrompt: answerKey[qKey].prompt,
+          studentAnswer: userVal || "Chưa trả lời",
+          correctAnswer: answerKey[qKey].display,
+          isCorrect: isCorrect
+        });
+      }
+
+      // Chấm Q11 - Q15 (Word Ordering)
+      orderingQuestions.forEach((q) => {
+        const dropzone = document.getElementById(`drop-${q.id}`);
+        const chosenWords = Array.from(dropzone.querySelectorAll("button.word-chip")).map((btn) => btn.dataset.word);
+        const userSentence = chosenWords.join(" ");
+        const isCorrect = userSentence === q.answer || (q.altAnswer && userSentence === q.altAnswer);
+        if (isCorrect) correctCount++;
+
+        markQuestion(q.id, isCorrect, q.displayAnswer, q.explanation);
+        detailsList.push({
+          questionPrompt: q.prompt,
+          studentAnswer: userSentence || "Chưa trả lời",
+          correctAnswer: q.displayAnswer,
+          isCorrect: isCorrect
+        });
+      });
+
+      // Chấm Q16 - Q20 (Fill-in Select)
+      for (let i = 16; i <= 20; i++) {
+        const qKey = `q${i}`;
+        const el = document.getElementById(qKey);
+        const userVal = el.value;
+        const isCorrect = userVal === answerKey[qKey].ans;
+        if (isCorrect) correctCount++;
+
+        markQuestion(qKey, isCorrect, answerKey[qKey].display, answerKey[qKey].exp);
+        detailsList.push({
+          questionPrompt: answerKey[qKey].prompt,
+          studentAnswer: userVal || "Chưa trả lời",
+          correctAnswer: answerKey[qKey].display,
+          isCorrect: isCorrect
+        });
+      }
+
+      // Khóa toàn bộ input và nút chọn
+      nameInput.disabled = true;
+      classSelect.disabled = true;
+      document.querySelectorAll("#quizForm input, #quizForm select, #quizForm button.word-chip").forEach((el) => {
+        el.disabled = true;
+      });
+
+      // Tính điểm (0.5 điểm/câu, tối đa 10)
+      const numericScore = Number((correctCount * 0.5).toFixed(1));
+      const timeSpentStr = formatDuration(Date.now() - startTimeMs);
+      const submissionTimeStr = new Date().toLocaleString("vi-VN");
+
+      let praise = "";
+      if (correctCount >= 18) {
+        praise = "🌟 Xuất sắc! Em nắm rất vững từ vựng và mẫu câu Unit 7!";
+      } else if (correctCount >= 14) {
+        praise = "👏 Giỏi lắm! Em làm bài rất tốt, cố gắng phát huy nhé!";
+      } else if (correctCount >= 10) {
+        praise = "👍 Đạt yêu cầu! Em hãy xem lại các câu sai bên dưới để nhớ bài lâu hơn nhé!";
+      } else {
+        praise = "💪 Cố gắng lên nhé! Em hãy đọc kỹ phần giải thích bên dưới và ôn lại Unit 7 nhé!";
+      }
+
+      // Hiển thị bảng tổng kết
+      document.getElementById("resName").textContent = studentName;
+      document.getElementById("resClass").textContent = studentClass;
+      document.getElementById("resCorrect").textContent = `${correctCount} / 20`;
+      document.getElementById("resScore").textContent = `${numericScore} điểm`;
+      document.getElementById("resPraise").textContent = praise;
+
+      const resultCard = document.getElementById("resultCard");
+      resultCard.classList.remove("hidden");
+
+      // Chuyển nút NỘP BÀI -> THOÁT
+      btnSubmit.classList.add("hidden");
+      document.getElementById("btnExit").classList.remove("hidden");
+
+      resultCard.scrollIntoView({ behavior: "smooth" });
+
+      // Bước 3: Gửi dữ liệu kết quả lên Google Apps Script (doPost)
+      const payload = {
+        "Họ và tên": studentName,
+        "Lớp": studentClass,
+        "Thời gian": submissionTimeStr,
+        "Điểm": numericScore,
+        "Số câu đúng": `${correctCount} / 20`,
+        "Thời_Gian_Làm_Bài": timeSpentStr,
+        "Số_Lần_Vi_Phạm": cheatViolations,
+        "Trạng_Thái_Gian_Lận": cheatViolations > 0 ? `CẢNH BÁO (${cheatViolations} vi phạm)` : "An toàn (0 vi phạm)",
+        "Chi_Tiết_Vi_Phạm": cheatLogs.length > 0 ? cheatLogs.join("; ") : "Không có vi phạm",
+        "Tên_Đề": EXAM_TITLE,
+        details: detailsList
+      };
+
+      const syncBox = document.getElementById("syncStatusBox");
+      try {
+        // Đóng gói dữ liệu chuẩn URLSearchParams để Google Apps Script nhận trực tiếp qua e.parameter và JSON
+        const formBody = new URLSearchParams();
+        formBody.append("Họ và tên", studentName);
+        formBody.append("Lớp", studentClass);
+        formBody.append("Thời gian", submissionTimeStr);
+        formBody.append("Điểm", String(numericScore));
+        formBody.append("Số câu đúng", `${correctCount} / 20`);
+        formBody.append("Thời_Gian_Làm_Bài", timeSpentStr);
+        formBody.append("Số_Lần_Vi_Phạm", String(cheatViolations));
+        formBody.append("Trạng_Thái_Gian_Lận", payload["Trạng_Thái_Gian_Lận"]);
+        formBody.append("Chi_Tiết_Vi_Phạm", payload["Chi_Tiết_Vi_Phạm"]);
+        formBody.append("Tên_Đề", EXAM_TITLE);
+
+        // Đính kèm từng câu hỏi theo định dạng Câu_1..Câu_20 để Apps Script luôn phân tích được kể cả khi dùng e.parameter
+        detailsList.forEach((item, idx) => {
+          const qNum = idx + 1;
+          formBody.append(`Câu_${qNum}`, item.questionPrompt);
+          formBody.append(`Câu_${qNum}_Status`, item.isCorrect ? "CORRECT" : "WRONG");
+          formBody.append(`Câu_${qNum}_StudentAns`, item.studentAnswer);
+          formBody.append(`Câu_${qNum}_CorrectAns`, item.correctAnswer);
+        });
+
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          body: formBody
+        });
+
+        syncBox.className = "text-sm font-semibold px-4 py-2 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200";
+        syncBox.textContent = "✅ Đã lưu điểm và chi tiết bài làm của em lên hệ thống của Thầy/Cô!";
+      } catch (postErr) {
+        syncBox.className = "text-sm font-semibold px-4 py-2 rounded-lg bg-amber-50 text-amber-800 border border-amber-200";
+        syncBox.textContent = "⚠️ Không thể kết nối mạng để gửi điểm tự động. Em hãy chụp màn hình kết quả này gửi Thầy/Cô nhé!";
+      }
+    }
+
+    // Đổi màu đúng/sai và hiển thị đáp án + giải thích dưới mỗi câu
+    function markQuestion(qId, isCorrect, correctDisplay, explanation) {
+      const box = document.getElementById(`box-${qId}`);
+      const fb = document.getElementById(`fb-${qId}`);
+
+      box.classList.remove("border-slate-200", "border-emerald-500", "bg-emerald-50/40", "border-red-500", "bg-red-50/40");
+      if (isCorrect) {
+        box.classList.add("border-emerald-500", "bg-emerald-50/40");
+        fb.className = "mt-3 p-3 rounded-xl text-sm leading-relaxed bg-emerald-100 text-emerald-950 border-l-4 border-emerald-600";
+      } else {
+        box.classList.add("border-red-500", "bg-red-50/40");
+        fb.className = "mt-3 p-3 rounded-xl text-sm leading-relaxed bg-red-100 text-red-950 border-l-4 border-red-600";
+      }
+
+      fb.classList.remove("hidden");
+      fb.innerHTML = `
+        <strong>${isCorrect ? "✅ Chính xác!" : "❌ Chưa đúng!"}</strong>
+        Đáp án đúng: <strong>${correctDisplay}</strong><br/>
+        <em>Giải thích:</em> ${explanation}
+      `;
+    }
+
+    // Xử lý nút THOÁT: tắt cả cửa sổ/tab hiện tại
+    function exitQuiz() {
+      try {
+        window.open("", "_self");
+        window.close();
+      } catch (e) {}
+
+      setTimeout(() => {
+        document.body.innerHTML = `
+          <div class="min-h-screen flex items-center justify-center p-4">
+            <div class="max-w-md w-full bg-white rounded-3xl p-8 text-center shadow-2xl border-t-8 border-blue-600 animate-pop">
+              <div class="text-5xl mb-4">👋</div>
+              <h2 class="text-2xl font-black text-slate-800 mb-2">ĐÃ THOÁT BÀI LÀM</h2>
+              <p class="text-slate-600 font-medium mb-6 leading-relaxed">
+                Cảm ơn em đã hoàn thành phiếu bài tập!<br/>
+                Em có thể bấm dấu <strong>(✕)</strong> trên thanh tiêu đề trình duyệt để đóng cửa sổ này.
+              </p>
+              <button 
+                type="button" 
+                onclick="window.open('', '_self'); window.close();" 
+                class="w-full py-3.5 px-6 bg-red-600 hover:bg-red-700 text-white font-extrabold rounded-xl shadow-lg transition cursor-pointer"
+              >
+                ĐÓNG CỬA SỔ
+              </button>
+            </div>
+          </div>
+        `;
+      }, 150);
+    }
+
+    // Khởi chạy khi tải trang
+    renderOrderingQuestions();
+  </script>
+</body>
+</html>
