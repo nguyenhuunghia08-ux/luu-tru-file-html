@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phiếu Bài Tập Tuần 13 - Tiếng Anh Lớp 4</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #dcfce7 100%);
+      min-height: 100vh;
+    }
+
+    /* Hiệu ứng thẻ trắc nghiệm */
+    .mcq-option {
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .mcq-option:hover:not(.locked) {
+      background-color: #eff6ff;
+      border-color: #2563eb;
+      transform: translateX(4px);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+    }
+
+    /* Hiệu ứng nút từ vựng sắp xếp câu */
+    .word-chip {
+      transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+      user-select: none;
+    }
+    .word-chip:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+    .word-chip:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    /* Custom select nội tuyến */
+    .inline-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d4ed8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 0.65rem center;
+      background-size: 1em;
+      padding-right: 2.2rem;
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <!-- Container chính: không dùng khung cuộn bên trong -->
+  <div id="mainApp" class="max-w-4xl mx-auto px-4 pt-6 sm:pt-8">
+
+    <!-- Thông báo lỗi Validation -->
+    <div id="errorAlert" class="hidden mb-6 bg-red-100 border-2 border-red-500 text-red-800 px-5 py-4 rounded-2xl shadow-lg flex items-center gap-3">
+      <span class="text-2xl">⚠️</span>
+      <p id="errorText" class="font-extrabold text-base sm:text-lg">
+        Em vui lòng nhập đầy đủ Họ và tên và chọn Lớp trước khi nộp bài nhé!
+      </p>
+    </div>
+
+    <!-- Bảng Tổng Kết Kết Quả (Ẩn mặc định, hiện sau khi bấm Nộp bài) -->
+    <div id="summaryCard" class="hidden mb-8 bg-white border-4 border-emerald-500 rounded-3xl p-6 sm:p-8 shadow-2xl text-center">
+      <div class="inline-block bg-amber-100 text-amber-800 font-extrabold px-4 py-1.5 rounded-full text-sm mb-3 uppercase tracking-wider">
+        🎉 Kết Quả Bài Làm 🎉
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-black text-blue-900 mb-5">
+        CHÚC MỪNG EM ĐÃ HOÀN THÀNH BÀI TẬP!
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-5">
+        <div class="bg-blue-50 border-2 border-blue-200 rounded-2xl p-3.5">
+          <span class="block text-xs font-bold text-slate-500 uppercase">Họ và tên</span>
+          <strong id="resName" class="text-base sm:text-lg font-extrabold text-slate-900 break-words">---</strong>
+        </div>
+        <div class="bg-teal-50 border-2 border-teal-200 rounded-2xl p-3.5">
+          <span class="block text-xs font-bold text-slate-500 uppercase">Lớp</span>
+          <strong id="resClass" class="text-base sm:text-lg font-extrabold text-teal-700">---</strong>
+        </div>
+        <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3.5">
+          <span class="block text-xs font-bold text-emerald-700 uppercase">Số câu đúng</span>
+          <strong id="resCount" class="text-2xl font-black text-emerald-600">0 / 20</strong>
+        </div>
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5">
+          <span class="block text-xs font-bold text-amber-700 uppercase">Tổng điểm</span>
+          <strong id="resScore" class="text-2xl font-black text-rose-600">0.0 / 10</strong>
+        </div>
+      </div>
+
+      <div id="resPraise" class="inline-block bg-pink-50 border-2 border-pink-200 text-pink-700 font-extrabold text-base sm:text-lg px-6 py-3 rounded-2xl">
+        ---
+      </div>
+
+      <!-- Trạng thái gửi điểm về Google Sheets -->
+      <div id="syncStatus" class="mt-4 text-sm sm:text-base font-bold px-4 py-2 rounded-xl inline-flex items-center gap-2 bg-blue-50 text-blue-700 border border-blue-200">
+        <span>⏳ Đang lưu kết quả vào hệ thống...</span>
+      </div>
+
+      <p class="text-sm text-slate-500 font-semibold mt-4">
+        👇 Em hãy kéo xuống dưới để xem đáp án đúng và giải thích chi tiết từng câu nhé!
+      </p>
+    </div>
+
+    <!-- Header Form -->
+    <header id="topHeader" class="bg-white rounded-3xl shadow-xl border-t-8 border-blue-600 p-6 sm:p-8 mb-8">
+      <div class="text-center mb-6">
+        <h1 class="text-2xl sm:text-4xl font-black text-blue-700 tracking-tight uppercase">
+          PHIẾU BÀI TẬP TUẦN 13
+        </h1>
+        <p class="text-base sm:text-xl font-bold text-teal-600 mt-1.5">
+          Tiếng Anh Lớp 4 – Unit 8: My Favourite Subjects (Lesson 1 &amp; 2)
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 sm:p-5 rounded-2xl border-2 border-slate-200">
+        <div class="sm:col-span-2">
+          <label for="studentName" class="block text-sm sm:text-base font-extrabold text-slate-800 mb-1.5">
+            Họ và tên học sinh (*)
+          </label>
+          <input type="text" id="studentName" placeholder="Nhập họ và tên của em..."
+            class="w-full px-4 py-3 text-base sm:text-lg font-bold text-slate-900 bg-white border-2 border-slate-300 rounded-xl focus:outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-100 transition">
+        </div>
+        <div>
+          <label for="studentClass" class="block text-sm sm:text-base font-extrabold text-slate-800 mb-1.5">
+            Lớp (*)
+          </label>
+          <select id="studentClass"
+            class="w-full px-4 py-3 text-base sm:text-lg font-bold text-slate-900 bg-white border-2 border-slate-300 rounded-xl focus:outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-100 transition">
+            <option value="">-- Chọn lớp --</option>
+            <optgroup label="Khối 1">
+              <option value="1/1">1/1</option>
+              <option value="1/2">1/2</option>
+              <option value="1/3">1/3</option>
+              <option value="1/4">1/4</option>
+              <option value="1/5">1/5</option>
+            </optgroup>
+            <optgroup label="Khối 2">
+              <option value="2/1">2/1</option>
+              <option value="2/2">2/2</option>
+              <option value="2/3">2/3</option>
+              <option value="2/4">2/4</option>
+              <option value="2/5">2/5</option>
+            </optgroup>
+            <optgroup label="Khối 3">
+              <option value="3/1">3/1</option>
+              <option value="3/2">3/2</option>
+              <option value="3/3">3/3</option>
+              <option value="3/4">3/4</option>
+              <option value="3/5">3/5</option>
+            </optgroup>
+            <optgroup label="Khối 4">
+              <option value="4/1">4/1</option>
+              <option value="4/2">4/2</option>
+              <option value="4/3">4/3</option>
+              <option value="4/4">4/4</option>
+              <option value="4/5">4/5</option>
+            </optgroup>
+            <optgroup label="Khối 5">
+              <option value="5/1">5/1</option>
+              <option value="5/2">5/2</option>
+              <option value="5/3">5/3</option>
+              <option value="5/4">5/4</option>
+              <option value="5/5">5/5</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <!-- Nội dung 20 câu hỏi -->
+    <form id="quizForm" onsubmit="return false;" class="space-y-8">
+      <div id="quizContainer" class="space-y-8"></div>
+
+      <!-- Khu vực nút hành động lớn -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+        <button type="button" id="btnSubmit" onclick="submitQuiz()"
+          class="w-full sm:w-auto min-w-[260px] bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-black text-xl sm:text-2xl py-4 px-10 rounded-2xl shadow-xl hover:shadow-2xl transform hover:-translate-y-0.5 active:translate-y-0 transition cursor-pointer flex items-center justify-center gap-2.5">
+          <span>✅</span>
+          <span>NỘP BÀI</span>
+        </button>
+
+        <button type="button" id="btnExit" onclick="exitQuiz()"
+          class="hidden w-full sm:w-auto min-w-[260px] bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-600 hover:to-red-700 text-white font-black text-xl sm:text-2xl py-4 px-10 rounded-2xl shadow-xl hover:shadow-2xl transform hover:-translate-y-0.5 active:translate-y-0 transition cursor-pointer flex items-center justify-center gap-2.5">
+          <span>🚪</span>
+          <span>THOÁT</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Màn hình thông báo đã thoát an toàn (dự phòng khi trình duyệt chặn window.close) -->
+  <div id="closedScreen" class="hidden min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-lg w-full bg-white border-t-8 border-emerald-500 rounded-3xl p-8 sm:p-10 shadow-2xl text-center">
+      <div class="text-6xl mb-4">👋</div>
+      <h2 class="text-2xl sm:text-3xl font-black text-emerald-700 mb-3">ĐÃ THOÁT PHIẾU BÀI TẬP</h2>
+      <p class="text-base sm:text-lg font-bold text-slate-600 leading-relaxed">
+        Phiên làm bài của em đã hoàn tất và được khóa an toàn. Em có thể đóng thẻ trình duyệt này ngay bây giờ.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // URL Google Apps Script Web App nhận dữ liệu điểm
+    const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycby8S3zobbwUSiebNKnVOdxKNwWkkGoD30OY55qLwgyIV8LHrW-8XpOJDbWsZoNjAVEk/exec";
+
+    // Dữ liệu 20 câu hỏi theo đúng nội dung yêu cầu
+    const quizSections = [
+      {
+        badge: "PART 1",
+        title: "MCQ & KHOANH CHỌN (5 câu)",
+        accentColor: "indigo",
+        instruction: "Chọn đáp án đúng nhất (A, B, C hoặc D) để hoàn thành các câu sau.",
+        questions: [
+          {
+            id: 1,
+            type: "mcq",
+            prompt: "1. What's your __________ subject? – It's English.",
+            options: [
+              { key: "A", text: "A. like" },
+              { key: "B", text: "B. favourite" },
+              { key: "C", text: "C. want" },
+              { key: "D", text: "D. because" }
+            ],
+            answer: "B",
+            answerDisplay: "B. favourite",
+            explanation: "Cấu trúc hỏi môn học yêu thích: What's your favourite subject?"
+          },
+          {
+            id: 2,
+            type: "mcq",
+            prompt: "2. Why do you like __________? – Because I want to be a singer.",
+            options: [
+              { key: "A", text: "A. art" },
+              { key: "B", text: "B. PE" },
+              { key: "C", text: "C. music" },
+              { key: "D", text: "D. maths" }
+            ],
+            answer: "C",
+            answerDisplay: "C. music",
+            explanation: "'a singer' (ca sĩ) liên quan đến môn 'music' (âm nhạc)."
+          },
+          {
+            id: 3,
+            type: "mcq",
+            prompt: "3. My favourite subject is __________. I like painting pictures.",
+            options: [
+              { key: "A", text: "A. IT" },
+              { key: "B", text: "B. science" },
+              { key: "C", text: "C. English" },
+              { key: "D", text: "D. art" }
+            ],
+            answer: "D",
+            answerDisplay: "D. art",
+            explanation: "'painting pictures' (vẽ tranh) liên quan đến môn 'art' (mĩ thuật)."
+          },
+          {
+            id: 4,
+            type: "mcq",
+            prompt: "4. Why do you like English? – __________ I want to be an English teacher.",
+            options: [
+              { key: "A", text: "A. Because" },
+              { key: "B", text: "B. What" },
+              { key: "C", text: "C. Why" },
+              { key: "D", text: "D. Where" }
+            ],
+            answer: "A",
+            answerDisplay: "A. Because",
+            explanation: "Câu hỏi bắt đầu bằng 'Why' (Tại sao) thì câu trả lời dùng 'Because' (Bởi vì)."
+          },
+          {
+            id: 5,
+            type: "mcq",
+            prompt: "5. What's your favourite subject? – __________ science.",
+            options: [
+              { key: "A", text: "A. I'm" },
+              { key: "B", text: "B. It's" },
+              { key: "C", text: "C. He's" },
+              { key: "D", text: "D. She's" }
+            ],
+            answer: "B",
+            answerDisplay: "B. It's",
+            explanation: "Trả lời cho câu hỏi 'What's your favourite subject?' dùng 'It's + tên môn học'."
+          }
+        ]
+      },
+      {
+        badge: "PART 2",
+        title: "READING & CHỌN TỪ (5 câu)",
+        accentColor: "teal",
+        instruction: "Đọc kỹ đoạn văn dưới đây và hoàn thành các bài tập từ câu 6 đến câu 10.",
+        reading: "Hi, my name is Linh. I am in Class 4A. At school, I have many subjects such as maths, Vietnamese, English, science, art, music, PE and IT. My favourite subject is music. I like music very much because I want to be a singer in the future. My best friend is Nam. He does not like music. His favourite subject is art. He likes drawing and painting. He wants to be a famous painter. We both love our school!",
+        questions: [
+          {
+            id: 6,
+            subHeader: "A. Trắc nghiệm: Chọn đáp án đúng (A, B, C hoặc D) dựa vào đoạn văn.",
+            type: "mcq",
+            prompt: "6. What is Linh's favourite subject?",
+            options: [
+              { key: "A", text: "A. Maths" },
+              { key: "B", text: "B. Art" },
+              { key: "C", text: "C. Music" },
+              { key: "D", text: "D. Science" }
+            ],
+            answer: "C",
+            answerDisplay: "C. Music",
+            explanation: "Dẫn chứng trong bài: 'My favourite subject is music.'"
+          },
+          {
+            id: 7,
+            type: "mcq",
+            prompt: "7. Why does Linh like music?",
+            options: [
+              { key: "A", text: "A. Because she wants to be a painter." },
+              { key: "B", text: "B. Because she wants to be a singer." },
+              { key: "C", text: "C. Because she wants to be an English teacher." },
+              { key: "D", text: "D. Because she wants to be a maths teacher." }
+            ],
+            answer: "B",
+            answerDisplay: "B. Because she wants to be a singer.",
+            explanation: "Dẫn chứng trong bài: 'I like music very much because I want to be a singer...'"
+          },
+          {
+            id: 8,
+            type: "mcq",
+            prompt: "8. What does Nam want to be?",
+            options: [
+              { key: "A", text: "A. A singer" },
+              { key: "B", text: "B. A teacher" },
+              { key: "C", text: "C. A painter" },
+              { key: "D", text: "D. A pupil" }
+            ],
+            answer: "C",
+            answerDisplay: "C. A painter",
+            explanation: "Dẫn chứng trong bài: 'He wants to be a famous painter.'"
+          },
+          {
+            id: 9,
+            subHeader: "B. Menu xổ xuống nội tuyến: Chọn từ thích hợp để hoàn thành câu dựa vào đoạn văn.",
+            type: "select",
+            before: "9. Nam's favourite subject is ",
+            after: ".",
+            choices: ["art", "music", "PE"],
+            answer: "art",
+            answerDisplay: "art",
+            explanation: "Dẫn chứng trong bài: 'His favourite subject is art.'"
+          },
+          {
+            id: 10,
+            type: "select",
+            before: "10. Linh and Nam ",
+            after: " their school.",
+            choices: ["hate", "love", "want"],
+            answer: "love",
+            answerDisplay: "love",
+            explanation: "Dẫn chứng trong bài: 'We both love our school!'"
+          }
+        ]
+      },
+      {
+        badge: "PART 3",
+        title: "WRITING & ĐIỀN KHUYẾT (10 câu)",
+        accentColor: "pink",
+        instruction: "Hoàn thành phần sắp xếp câu và chọn từ đúng vào chỗ trống.",
+        questions: [
+          {
+            id: 11,
+            subHeader: "A. Sắp xếp câu: Bấm vào từng từ ở ngân hàng từ bên dưới để đưa lên khung kết quả (bấm từ trên khung kết quả để trả về).",
+            type: "scramble",
+            prompt: "11. Sắp xếp các từ sau thành câu hoàn chỉnh:",
+            words: ["favourite", "What's", "subject", "your", "?"],
+            answer: "What's your favourite subject?",
+            answerDisplay: "What's your favourite subject?",
+            explanation: "Mẫu câu hỏi môn học yêu thích: What's your favourite subject?"
+          },
+          {
+            id: 12,
+            type: "scramble",
+            prompt: "12. Sắp xếp các từ sau thành câu hoàn chỉnh:",
+            words: ["is", "My", "subject", "favourite", "IT", "."],
+            answer: "My favourite subject is IT.",
+            answerDisplay: "My favourite subject is IT.",
+            explanation: "Cách diễn đạt khác của It's IT. (Môn học yêu thích của mình là Tin học)."
+          },
+          {
+            id: 13,
+            type: "scramble",
+            prompt: "13. Sắp xếp các từ sau thành câu hoàn chỉnh:",
+            words: ["like", "Why", "you", "do", "maths", "?"],
+            answer: "Why do you like maths?",
+            answerDisplay: "Why do you like maths?",
+            explanation: "Mẫu câu hỏi lý do yêu thích môn Toán: Why do you like maths?"
+          },
+          {
+            id: 14,
+            type: "scramble",
+            prompt: "14. Sắp xếp các từ sau thành câu hoàn chỉnh:",
+            words: ["to", "I", "a", "be", "want", "painter", "."],
+            answer: "I want to be a painter.",
+            answerDisplay: "I want to be a painter.",
+            explanation: "Cấu trúc 'want to be a/an + nghề nghiệp'."
+          },
+          {
+            id: 15,
+            type: "scramble",
+            prompt: "15. Sắp xếp các từ sau thành câu hoàn chỉnh:",
+            words: ["English", "I", "like", "an", "because", "teacher", "want", "to", "be", "English", "I", "."],
+            answer: "I like English because I want to be an English teacher.",
+            answerDisplay: "I like English because I want to be an English teacher.",
+            explanation: "Mệnh đề chỉ nguyên nhân nối với nhau bằng liên từ 'because'."
+          },
+          {
+            id: 16,
+            subHeader: "B. Menu xổ xuống nội tuyến: Chọn từ/cụm từ đúng để điền vào chỗ trống.",
+            type: "select",
+            before: "16. What's your favourite ",
+            after: "? – It's PE.",
+            choices: ["subject", "subjects", "singer"],
+            answer: "subject",
+            answerDisplay: "subject",
+            explanation: "Đi với 'What's' (số ít) nên dùng danh từ số ít 'subject'."
+          },
+          {
+            id: 17,
+            type: "select",
+            before: "17. ",
+            after: " do you like art? – Because I want to be a painter.",
+            choices: ["What", "Why", "When"],
+            answer: "Why",
+            answerDisplay: "Why",
+            explanation: "Câu trả lời có 'Because' nên từ để hỏi là 'Why'."
+          },
+          {
+            id: 18,
+            type: "select",
+            before: "18. I want to be ",
+            after: " English teacher.",
+            choices: ["a", "an", "some"],
+            answer: "an",
+            answerDisplay: "an",
+            explanation: "'English' bắt đầu bằng nguyên âm /ɪ/ nên dùng mạo từ 'an'."
+          },
+          {
+            id: 19,
+            type: "select",
+            before: "19. Why do you like ",
+            after: "? – Because I want to be a maths teacher.",
+            choices: ["maths", "painter", "singer"],
+            answer: "maths",
+            answerDisplay: "maths",
+            explanation: "Sau động từ 'like' trong ngữ cảnh này cần một danh từ chỉ môn học ('maths')."
+          },
+          {
+            id: 20,
+            type: "select",
+            before: "20. Because I ",
+            after: " to be a singer.",
+            choices: ["want", "wants", "liking"],
+            answer: "want",
+            answerDisplay: "want",
+            explanation: "Chủ ngữ là 'I' nên động từ 'want' giữ nguyên thể."
+          }
+        ]
+      }
+    ];
+
+    const scrambleState = {};
+    const allQuestions = [];
+    let tabSwitchCount = 0;
+    const quizStartTime = Date.now();
+    const violationLogs = [];
+
+    // Theo dõi số lần chuyển tab khi đang làm bài
+    document.addEventListener("visibilitychange", () => {
+      const btnSubmit = document.getElementById("btnSubmit");
+      if (document.hidden && btnSubmit && !btnSubmit.classList.contains("hidden")) {
+        tabSwitchCount++;
+        violationLogs.push(`Lần ${tabSwitchCount} lúc ${new Date().toLocaleTimeString("vi-VN")}`);
+      }
+    });
+
+    // Dựng giao diện toàn bộ bài tập
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      let html = "";
+      allQuestions.length = 0;
+
+      quizSections.forEach(section => {
+        const headerColors = {
+          indigo: "from-blue-600 to-indigo-600",
+          teal: "from-teal-600 to-emerald-600",
+          pink: "from-rose-500 to-pink-600"
+        };
+        const gradient = headerColors[section.accentColor] || "from-blue-600 to-indigo-600";
+
+        html += `
+          <section class="bg-white/95 backdrop-blur rounded-3xl shadow-lg border-2 border-slate-200 overflow-hidden">
+            <div class="bg-gradient-to-r ${gradient} px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <span class="bg-white/20 backdrop-blur px-3 py-1 rounded-xl font-black text-sm tracking-wider">${section.badge}</span>
+                <h2 class="text-lg sm:text-xl font-black uppercase">${section.title}</h2>
+              </div>
+            </div>
+
+            <div class="p-5 sm:p-7 space-y-6">
+              <p class="text-base sm:text-lg font-extrabold text-slate-800 bg-slate-100 px-4 py-3 rounded-2xl border-l-4 border-blue-600">
+                📌 ${section.instruction}
+              </p>
+        `;
+
+        if (section.reading) {
+          html += `
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 sm:p-6 shadow-inner">
+              <div class="text-xs font-black uppercase tracking-wider text-amber-700 mb-2">📖 Reading Passage</div>
+              <p class="text-base sm:text-lg font-semibold text-slate-800 leading-relaxed">
+                ${section.reading}
+              </p>
+            </div>
+          `;
+        }
+
+        section.questions.forEach(q => {
+          allQuestions.push(q);
+
+          if (q.subHeader) {
+            html += `
+              <div class="pt-2">
+                <p class="text-base font-extrabold text-teal-800 bg-teal-50 px-4 py-2.5 rounded-xl border border-teal-200">
+                  ${q.subHeader}
+                </p>
+              </div>
+            `;
+          }
+
+          html += `<div id="card-${q.id}" class="bg-slate-50/80 border-2 border-slate-200 rounded-2xl p-4 sm:p-5 transition-all">`;
+
+          if (q.type === "mcq") {
+            html += `
+              <p class="text-base sm:text-lg font-extrabold text-slate-900 mb-3.5">${q.prompt}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            `;
+            q.options.forEach(opt => {
+              html += `
+                <label id="opt-label-${q.id}-${opt.key}" class="mcq-option flex items-center gap-3 bg-white border-2 border-slate-300 rounded-xl px-4 py-3 cursor-pointer font-bold text-base text-slate-800">
+                  <input type="radio" name="q_${q.id}" value="${opt.key}" class="w-5 h-5 accent-blue-600 cursor-pointer">
+                  <span>${opt.text}</span>
+                </label>
+              `;
+            });
+            html += `</div>`;
+          } else if (q.type === "select") {
+            let optionsHtml = `<option value="">-- chọn từ --</option>`;
+            q.choices.forEach(choice => {
+              optionsHtml += `<option value="${choice}">${choice}</option>`;
+            });
+            html += `
+              <div class="text-base sm:text-lg font-extrabold text-slate-900 leading-loose">
+                <span>${q.before}</span>
+                <select id="sel_${q.id}" class="inline-select bg-blue-50 border-2 border-blue-500 text-blue-800 font-extrabold rounded-xl px-3 py-1.5 mx-1 focus:outline-none focus:ring-4 focus:ring-blue-100 cursor-pointer">
+                  ${optionsHtml}
+                </select>
+                <span>${q.after}</span>
+              </div>
+            `;
+          } else if (q.type === "scramble") {
+            scrambleState[q.id] = {
+              bank: q.words.map((w, idx) => ({ id: idx, word: w, used: false })),
+              chosen: []
+            };
+            html += `
+              <p class="text-base sm:text-lg font-extrabold text-slate-900 mb-3">${q.prompt}</p>
+              <div id="drop_${q.id}" class="min-h-[54px] bg-white border-2 border-dashed border-blue-400 rounded-xl p-2.5 mb-3 flex flex-wrap items-center gap-2">
+                <span class="text-sm font-semibold text-slate-400 px-2">Bấm vào các thẻ từ bên dưới để ghép câu...</span>
+              </div>
+              <div id="bank_${q.id}" class="flex flex-wrap gap-2"></div>
+            `;
+          }
+
+          html += `
+            <div id="exp-${q.id}" class="hidden mt-3.5 p-3.5 rounded-xl bg-white/90 border-l-4 border-slate-800 text-sm sm:text-base font-semibold text-slate-800"></div>
+          </div>`;
+        });
+
+        html += `</div></section>`;
+      });
+
+      container.innerHTML = html;
+
+      allQuestions.filter(q => q.type === "scramble").forEach(q => renderScramble(q.id, false));
+    }
+
+    // Hiển thị lại khung ghép câu và ngân hàng từ
+    function renderScramble(qId, locked = false) {
+      const state = scrambleState[qId];
+      const dropEl = document.getElementById(`drop_${qId}`);
+      const bankEl = document.getElementById(`bank_${qId}`);
+      if (!dropEl || !bankEl || !state) return;
+
+      if (state.chosen.length === 0) {
+        dropEl.innerHTML = `<span class="text-sm font-semibold text-slate-400 px-2">Bấm vào các thẻ từ bên dưới để ghép câu...</span>`;
+      } else {
+        dropEl.innerHTML = state.chosen.map((item, pos) => `
+          <button type="button" ${locked ? "disabled" : ""} onclick="removeWord(${qId}, ${pos})"
+            class="word-chip bg-amber-100 border-2 border-amber-500 text-amber-900 font-extrabold px-3.5 py-1.5 rounded-xl text-base cursor-pointer disabled:opacity-80 disabled:cursor-not-allowed">
+            ${item.word}
+          </button>
+        `).join("");
+      }
+
+      bankEl.innerHTML = state.bank.map(item => `
+        <button type="button" ${item.used || locked ? "disabled" : ""} onclick="pickWord(${qId}, ${item.id})"
+          class="word-chip bg-blue-100 border-2 border-blue-500 text-blue-900 font-extrabold px-3.5 py-1.5 rounded-xl text-base cursor-pointer ${item.used ? "opacity-30 cursor-not-allowed" : ""} disabled:cursor-not-allowed">
+          ${item.word}
+        </button>
+      `).join("");
+    }
+
+    // Chọn từ đưa lên khung kết quả
+    function pickWord(qId, itemId) {
+      const state = scrambleState[qId];
+      const item = state.bank.find(x => x.id === itemId);
+      if (item && !item.used) {
+        item.used = true;
+        state.chosen.push(item);
+        renderScramble(qId, false);
+      }
+    }
+
+    // Trả từ về ngân hàng từ
+    function removeWord(qId, pos) {
+      const state = scrambleState[qId];
+      const removed = state.chosen.splice(pos, 1)[0];
+      if (removed) {
+        const bankItem = state.bank.find(x => x.id === removed.id);
+        if (bankItem) bankItem.used = false;
+        renderScramble(qId, false);
+      }
+    }
+
+    // Chuẩn hóa câu ghép từ để so sánh chính xác dấu câu
+    function normalizeSentence(wordsArr) {
+      return wordsArr
+        .join(" ")
+        .replace(/\s+([?.!,])/g, "$1")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    // Xử lý khi học sinh bấm NỘP BÀI
+    function submitQuiz() {
+      const nameInput = document.getElementById("studentName");
+      const classSelect = document.getElementById("studentClass");
+      const errorAlert = document.getElementById("errorAlert");
+      const studentName = nameInput.value.trim();
+      const studentClass = classSelect.value;
+
+      if (!studentName || !studentClass) {
+        errorAlert.classList.remove("hidden");
+        document.getElementById("topHeader").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      errorAlert.classList.add("hidden");
+
+      let correctCount = 0;
+      const detailsArray = [];
+
+      allQuestions.forEach(q => {
+        let isCorrect = false;
+        let userAnswerText = "";
+        let cleanPrompt = "";
+
+        if (q.type === "mcq") {
+          const checked = document.querySelector(`input[name="q_${q.id}"]:checked`);
+          userAnswerText = checked ? checked.value : "Chưa trả lời";
+          cleanPrompt = q.prompt;
+          if (checked && checked.value === q.answer) {
+            isCorrect = true;
+          }
+          document.querySelectorAll(`input[name="q_${q.id}"]`).forEach(radio => {
+            radio.disabled = true;
+            const lbl = document.getElementById(`opt-label-${q.id}-${radio.value}`);
+            if (lbl) lbl.classList.add("locked", "cursor-not-allowed");
+          });
+        } else if (q.type === "select") {
+          const selEl = document.getElementById(`sel_${q.id}`);
+          userAnswerText = selEl.value || "Chưa trả lời";
+          cleanPrompt = `${q.before}___${q.after}`;
+          if (selEl.value === q.answer) {
+            isCorrect = true;
+          }
+          selEl.disabled = true;
+          selEl.classList.add("cursor-not-allowed", "opacity-90");
+        } else if (q.type === "scramble") {
+          const builtSentence = normalizeSentence(scrambleState[q.id].chosen.map(item => item.word));
+          userAnswerText = builtSentence || "Chưa trả lời";
+          cleanPrompt = `${q.prompt} (${q.words.join(" / ")})`;
+          if (builtSentence === q.answer) {
+            isCorrect = true;
+          }
+          renderScramble(q.id, true);
+        }
+
+        if (isCorrect) correctCount++;
+
+        detailsArray.push({
+          isCorrect: isCorrect,
+          questionPrompt: cleanPrompt,
+          studentAnswer: userAnswerText,
+          correctAnswer: q.answerDisplay
+        });
+
+        // Đổi màu thẻ câu hỏi (xanh lá nếu đúng, đỏ nếu sai)
+        const cardEl = document.getElementById(`card-${q.id}`);
+        if (cardEl) {
+          cardEl.classList.remove("bg-slate-50/80", "border-slate-200");
+          if (isCorrect) {
+            cardEl.classList.add("bg-emerald-50", "border-emerald-500");
+          } else {
+            cardEl.classList.add("bg-rose-50", "border-rose-500");
+          }
+        }
+
+        // Hiển thị đáp án đúng và giải thích bên dưới mỗi câu
+        const expEl = document.getElementById(`exp-${q.id}`);
+        if (expEl) {
+          expEl.classList.remove("hidden");
+          expEl.innerHTML = `
+            <div class="${isCorrect ? "text-emerald-700" : "text-rose-700"} font-extrabold mb-1">
+              ${isCorrect ? "✅ Chính xác!" : "❌ Chưa chính xác!"} Đáp án đúng: <span class="underline">${q.answerDisplay}</span>
+            </div>
+            <div class="text-slate-700">💡 <strong>Giải thích:</strong> ${q.explanation}</div>
+          `;
+        }
+      });
+
+      // Khóa ô nhập Họ tên và Lớp
+      nameInput.disabled = true;
+      classSelect.disabled = true;
+      nameInput.classList.add("bg-slate-100", "cursor-not-allowed");
+      classSelect.classList.add("bg-slate-100", "cursor-not-allowed");
+
+      // Tính điểm (0.5 điểm/câu, tối đa 10 điểm)
+      const totalScore = (correctCount * 0.5).toFixed(1);
+      let praiseText = "";
+      if (correctCount >= 18) {
+        praiseText = "🌟 Xuất sắc! Em nắm bài cực kỳ vững vàng!";
+      } else if (correctCount >= 14) {
+        praiseText = "👏 Giỏi lắm! Em đã hoàn thành rất tốt bài tập!";
+      } else if (correctCount >= 10) {
+        praiseText = "👍 Khá tốt! Em xem lại các câu chưa đúng để đạt điểm tối đa nhé!";
+      } else {
+        praiseText = "💪 Cố gắng lên nhé! Em hãy đọc kỹ phần giải thích bên dưới để ôn lại bài!";
+      }
+
+      // Cập nhật bảng tổng kết
+      document.getElementById("resName").textContent = studentName;
+      document.getElementById("resClass").textContent = studentClass;
+      document.getElementById("resCount").textContent = `${correctCount} / 20`;
+      document.getElementById("resScore").textContent = `${totalScore} / 10`;
+      document.getElementById("resPraise").textContent = praiseText;
+
+      const summaryCard = document.getElementById("summaryCard");
+      summaryCard.classList.remove("hidden");
+      summaryCard.scrollIntoView({ behavior: "smooth" });
+
+      // Ẩn nút Nộp bài, hiện nút Thoát
+      document.getElementById("btnSubmit").classList.add("hidden");
+      document.getElementById("btnExit").classList.remove("hidden");
+
+      // Tính tổng thời gian làm bài
+      const elapsedSeconds = Math.max(1, Math.floor((Date.now() - quizStartTime) / 1000));
+      const mins = Math.floor(elapsedSeconds / 60);
+      const secs = elapsedSeconds % 60;
+      const timeSpentText = `${mins} phút ${secs} giây`;
+      const submittedAt = new Date().toLocaleString("vi-VN");
+
+      // Gửi dữ liệu khớp chính xác 100% với cấu trúc doPost(e) của Apps Script
+      sendResultToGoogleSheet({
+        "Họ và tên": studentName,
+        "Lớp": studentClass,
+        "Thời gian": submittedAt,
+        "Điểm": parseFloat(totalScore),
+        "Số câu đúng": `${correctCount} / 20`,
+        "Thời_Gian_Làm_Bài": timeSpentText,
+        "Số_Lần_Vi_Phạm": tabSwitchCount,
+        "Trạng_Thái_Gian_Lận": tabSwitchCount > 0 ? `CẢNH BÁO (${tabSwitchCount} vi phạm)` : "An toàn (0 vi phạm)",
+        "Chi_Tiết_Vi_Phạm": violationLogs.length > 0 ? violationLogs.join("; ") : "Không có vi phạm",
+        "Tên_Đề": "Phiếu Bài Tập Tuần 13 - Tiếng Anh Lớp 4 (Unit 8: Lesson 1 & 2)",
+        details: detailsArray
+      });
+    }
+
+    // Hàm gửi kết quả bài làm lên Google Sheets theo đúng chuẩn JSON mà Apps Script đọc qua JSON.parse(e.postData.contents)
+    async function sendResultToGoogleSheet(payload) {
+      const syncEl = document.getElementById("syncStatus");
+      syncEl.className = "mt-4 text-sm sm:text-base font-bold px-4 py-2 rounded-xl inline-flex items-center gap-2 bg-blue-50 text-blue-700 border border-blue-200";
+      syncEl.innerHTML = `<span>⏳ Đang lưu kết quả vào hệ thống của Thầy/Cô...</span>`;
+
+      const jsonBody = JSON.stringify(payload);
+
+      try {
+        await fetch(GOOGLE_SHEET_WEBAPP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          keepalive: true,
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: jsonBody
+        });
+
+        syncEl.className = "mt-4 text-sm sm:text-base font-bold px-4 py-2 rounded-xl inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 border border-emerald-300";
+        syncEl.innerHTML = `<span>✅ Đã lưu điểm thành công vào bảng tính lớp ${payload["Lớp"]}!</span>`;
+      } catch (error) {
+        let beaconSent = false;
+        if (navigator.sendBeacon) {
+          const blob = new Blob([jsonBody], { type: "text/plain;charset=utf-8" });
+          beaconSent = navigator.sendBeacon(GOOGLE_SHEET_WEBAPP_URL, blob);
+        }
+
+        if (beaconSent) {
+          syncEl.className = "mt-4 text-sm sm:text-base font-bold px-4 py-2 rounded-xl inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 border border-emerald-300";
+          syncEl.innerHTML = `<span>✅ Đã lưu điểm thành công vào bảng tính lớp ${payload["Lớp"]}!</span>`;
+        } else {
+          syncEl.className = "mt-4 text-sm sm:text-base font-bold px-4 py-2 rounded-xl inline-flex items-center gap-2 bg-amber-50 text-amber-800 border border-amber-300";
+          syncEl.innerHTML = `<span>⚠️ Chưa thể kết nối máy chủ lưu điểm (Em hãy chụp màn hình kết quả này gửi Thầy/Cô nhé).</span>`;
+        }
+      }
+    }
+
+    // Xử lý nút THOÁT (đóng cửa sổ/tab trình duyệt ngay lập tức)
+    function exitQuiz() {
+      try {
+        window.open("", "_self", "");
+        window.close();
+      } catch (e) {
+        // Bỏ qua nếu trình duyệt chặn quyền đóng tab
+      }
+
+      setTimeout(() => {
+        if (!window.closed) {
+          document.getElementById("mainApp").classList.add("hidden");
+          document.getElementById("closedScreen").classList.remove("hidden");
+        }
+      }, 150);
+    }
+
+    // Khởi chạy ứng dụng
+    renderQuiz();
+  </script>
+</body>
+</html>
