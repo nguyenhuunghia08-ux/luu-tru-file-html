@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phiếu Bài Tập Tiếng Anh Tuần 14 - Unit 9 (Lesson 1)</title>
+  <!-- Tải Tailwind CSS và phông chữ Inter -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-sky-100 via-blue-50 to-amber-100 text-slate-800 min-h-screen py-6 px-3 sm:px-6 pb-20">
+  <div class="max-w-4xl mx-auto">
+    <!-- HEADER FORM -->
+    <div id="topHeader" class="bg-white rounded-2xl p-6 sm:p-8 shadow-lg border-t-8 border-blue-600 mb-6">
+      <!-- Cụm tiêu đề căn giữa -->
+      <div class="text-center mb-6">
+        <span class="inline-flex items-center gap-1.5 bg-blue-50 text-blue-700 border border-blue-200 font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full mb-3">
+          📚 TIẾNG ANH LỚP 4 • GLOBAL SUCCESS
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-black text-blue-700 uppercase tracking-tight mb-1">
+          PHIẾU BÀI TẬP TUẦN 14
+        </h1>
+        <p class="text-base sm:text-lg font-semibold text-slate-600">
+          Unit 9: Our sports day – Lesson 1
+        </p>
+      </div>
+
+      <!-- Khung nhập thông tin học sinh (Chỉ giữ Khối 4: 4/1 - 4/5) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 sm:p-5 rounded-xl border border-slate-200">
+        <div class="sm:col-span-2">
+          <label for="studentName" class="block font-bold text-sm text-slate-700 mb-1.5">
+            Họ và tên học sinh <span class="text-red-600">*</span>
+          </label>
+          <input
+            type="text"
+            id="studentName"
+            placeholder="Nhập đầy đủ họ và tên của em..."
+            class="w-full px-4 py-2.5 text-base bg-white border-2 border-slate-300 rounded-xl focus:border-blue-600 focus:ring-4 focus:ring-blue-100 outline-none transition"
+          />
+        </div>
+        <div>
+          <label for="studentClass" class="block font-bold text-sm text-slate-700 mb-1.5">
+            Lớp <span class="text-red-600">*</span>
+          </label>
+          <select
+            id="studentClass"
+            class="w-full px-4 py-2.5 text-base bg-white border-2 border-slate-300 rounded-xl focus:border-blue-600 focus:ring-4 focus:ring-blue-100 outline-none transition cursor-pointer"
+          >
+            <option value="">-- Chọn lớp --</option>
+            <option value="4/1">4/1</option>
+            <option value="4/2">4/2</option>
+            <option value="4/3">4/3</option>
+            <option value="4/4">4/4</option>
+            <option value="4/5">4/5</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Thanh trạng thái đồng bộ & giám sát chạy ngầm (ẩn trên giao diện học sinh) -->
+      <div class="hidden mt-3 flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <span>Hệ thống chấm điểm &amp; lưu tự động Google Sheets đã sẵn sàng</span>
+        <span id="cheatBadge">Số lần rời màn hình: <span id="cheatCountText">0</span></span>
+      </div>
+
+      <!-- Thông báo lỗi nhập liệu / trùng bài -->
+      <div id="errorBanner" class="hidden mt-4 bg-red-50 text-red-700 border-2 border-red-200 px-4 py-3 rounded-xl font-bold text-sm sm:text-base animate-pop"></div>
+    </div>
+
+    <!-- BẢNG TỔNG KẾT KẾT QUẢ (Chỉ hiện sau khi nộp bài) -->
+    <div id="resultCard" class="hidden bg-white rounded-2xl p-6 sm:p-8 mb-6 border-4 border-emerald-500 shadow-xl text-center animate-pop">
+      <h2 class="text-xl sm:text-2xl font-black text-emerald-600 uppercase mb-4">
+        🎉 KẾT QUẢ BÀI LÀM CỦA EM 🎉
+      </h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="text-xs font-semibold text-slate-500">Họ và tên</div>
+          <div id="resName" class="text-base sm:text-lg font-extrabold text-slate-800 mt-1 truncate">-</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="text-xs font-semibold text-slate-500">Lớp</div>
+          <div id="resClass" class="text-base sm:text-lg font-extrabold text-slate-800 mt-1">-</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="text-xs font-semibold text-slate-500">Số câu đúng</div>
+          <div id="resCorrect" class="text-base sm:text-lg font-extrabold text-slate-800 mt-1">0 / 20</div>
+        </div>
+        <div class="bg-red-50 border border-red-200 rounded-xl p-3">
+          <div class="text-xs font-semibold text-red-600">Tổng điểm</div>
+          <div id="resScore" class="text-xl sm:text-2xl font-black text-red-600 mt-0.5">0.0</div>
+        </div>
+      </div>
+      <div id="resPraise" class="bg-amber-50 text-amber-900 font-bold text-base sm:text-lg px-4 py-3 rounded-xl border-2 border-dashed border-amber-400 mb-3"></div>
+      <div id="syncStatusBox" class="text-sm font-semibold px-4 py-2 rounded-lg bg-blue-50 text-blue-700 border border-blue-200">
+        ⏳ Đang gửi kết quả lên hệ thống Google Sheets...
+      </div>
+    </div>
+
+    <!-- NỘI DUNG 20 CÂU HỎI TƯƠNG TÁC -->
+    <form id="quizForm" onsubmit="return false;">
+      <!-- PART 1: MCQ & KHOANH CHỌN -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 mb-6 shadow-md">
+        <div class="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-4 py-3 rounded-xl text-base sm:text-lg font-extrabold mb-2">
+          PART 1: MCQ &amp; KHOANH CHỌN (5 câu)
+        </div>
+        <p class="text-slate-500 italic text-sm sm:text-base mb-4">
+          Bấm chọn đáp án đúng nhất (A, B, C hoặc D) để hoàn thành câu.
+        </p>
+
+        <!-- Question 1 -->
+        <div id="box-q1" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 mb-3">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 1</span>
+            Our sports day is ________ May. We play many sports and games.
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q1" value="A" class="w-4 h-4 accent-blue-600" /> A. on
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q1" value="B" class="w-4 h-4 accent-blue-600" /> B. at
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q1" value="C" class="w-4 h-4 accent-blue-600" /> C. in
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q1" value="D" class="w-4 h-4 accent-blue-600" /> D. to
+            </label>
+          </div>
+          <div id="fb-q1" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Question 2 -->
+        <div id="box-q2" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 mb-3">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 2</span>
+            A: "________ your sports day in June?" – B: "Yes, it is."
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q2" value="A" class="w-4 h-4 accent-blue-600" /> A. Is
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q2" value="B" class="w-4 h-4 accent-blue-600" /> B. Are
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q2" value="C" class="w-4 h-4 accent-blue-600" /> C. Do
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q2" value="D" class="w-4 h-4 accent-blue-600" /> D. Does
+            </label>
+          </div>
+          <div id="fb-q2" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Question 3 -->
+        <div id="box-q3" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 mb-3">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 3</span>
+            A: "Is your sports day in February?" – B: "No, it ________. It's in May."
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q3" value="A" class="w-4 h-4 accent-blue-600" /> A. is
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q3" value="B" class="w-4 h-4 accent-blue-600" /> B. isn't
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q3" value="C" class="w-4 h-4 accent-blue-600" /> C. aren't
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q3" value="D" class="w-4 h-4 accent-blue-600" /> D. don't
+            </label>
+          </div>
+          <div id="fb-q3" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Question 4 -->
+        <div id="box-q4" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 mb-3">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 4</span>
+            A: "Is your sports day in July?" – B: "________"
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q4" value="A" class="w-4 h-4 accent-blue-600" /> A. Yes, it isn't.
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q4" value="B" class="w-4 h-4 accent-blue-600" /> B. No, it is.
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q4" value="C" class="w-4 h-4 accent-blue-600" /> C. Yes, I do.
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q4" value="D" class="w-4 h-4 accent-blue-600" /> D. No, it isn't. It's in March.
+            </label>
+          </div>
+          <div id="fb-q4" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Question 5 -->
+        <div id="box-q5" class="question-box border-2 border-slate-200 rounded-xl p-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 mb-3">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 5</span>
+            Look at the calendar (31/08). Our sports day is in ________.
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q5" value="A" class="w-4 h-4 accent-blue-600" /> A. April
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q5" value="B" class="w-4 h-4 accent-blue-600" /> B. June
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q5" value="C" class="w-4 h-4 accent-blue-600" /> C. August
+            </label>
+            <label class="flex items-center gap-3 p-3 border-2 border-slate-200 rounded-xl cursor-pointer font-semibold bg-slate-50 hover:border-blue-500 hover:bg-blue-50 transition">
+              <input type="radio" name="q5" value="D" class="w-4 h-4 accent-blue-600" /> D. July
+            </label>
+          </div>
+          <div id="fb-q5" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+      </div>
+
+      <!-- PART 2: READING & CHỌN ĐÁP ÁN -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 mb-6 shadow-md">
+        <div class="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-4 py-3 rounded-xl text-base sm:text-lg font-extrabold mb-2">
+          PART 2: READING &amp; CHỌN ĐÁP ÁN (5 câu)
+        </div>
+        <p class="text-slate-500 italic text-sm sm:text-base mb-4">
+          Đọc kỹ đoạn văn sau và chọn đáp án đúng từ menu xổ xuống cho mỗi câu hỏi.
+        </p>
+
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-xl p-4 sm:p-5 text-base leading-relaxed text-slate-800 mb-5">
+          Hello! My name is Mai. Today is a great day at my school. Our sports day is in May. We play many sports and games in the schoolyard. I like sports very much. My friend Nam goes to a different school. His sports day is not in May. It is in April. And my cousin Lucy has her sports day in August. We all love our school sports day!
+        </div>
+
+        <!-- Question 6 -->
+        <div id="box-q6" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 leading-loose">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 6</span>
+            Mai's sports day is in
+            <select id="q6" class="px-3 py-1.5 text-sm sm:text-base font-bold text-blue-700 border-2 border-blue-500 rounded-lg bg-blue-50 cursor-pointer outline-none mx-1">
+              <option value="">-- Chọn --</option>
+              <option value="April">April</option>
+              <option value="May">May</option>
+              <option value="August">August</option>
+            </select>
+            .
+          </div>
+          <div id="fb-q6" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Question 7 -->
+        <div id="box-q7" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 leading-loose">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 7</span>
+            What do Mai and her friends do on sports day? &rarr;
+            <select id="q7" class="px-3 py-1.5 text-sm sm:text-base font-bold text-blue-700 border-2 border-blue-500 rounded-lg bg-blue-50 cursor-pointer outline-none mx-1">
+              <option value="">-- Chọn đáp án --</option>
+              <option value="They sing and dance.">They sing and dance.</option>
+              <option value="They play many sports and games.">They play many sports and games.</option>
+              <option value="They draw pictures.">They draw pictures.</option>
+            </select>
+          </div>
+          <div id="fb-q7" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Question 8 -->
+        <div id="box-q8" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 leading-loose">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 8</span>
+            Is Nam's sports day in May? &rarr;
+            <select id="q8" class="px-3 py-1.5 text-sm sm:text-base font-bold text-blue-700 border-2 border-blue-500 rounded-lg bg-blue-50 cursor-pointer outline-none mx-1">
+              <option value="">-- Chọn đáp án --</option>
+              <option value="Yes, it is.">Yes, it is.</option>
+              <option value="No, it isn't.">No, it isn't.</option>
+              <option value="Yes, he does.">Yes, he does.</option>
+            </select>
+          </div>
+          <div id="fb-q8" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Question 9 -->
+        <div id="box-q9" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 leading-loose">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 9</span>
+            When is Nam's sports day? &rarr;
+            <select id="q9" class="px-3 py-1.5 text-sm sm:text-base font-bold text-blue-700 border-2 border-blue-500 rounded-lg bg-blue-50 cursor-pointer outline-none mx-1">
+              <option value="">-- Chọn đáp án --</option>
+              <option value="It's in April.">It's in April.</option>
+              <option value="It's in May.">It's in May.</option>
+              <option value="It's in August.">It's in August.</option>
+            </select>
+          </div>
+          <div id="fb-q9" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Question 10 -->
+        <div id="box-q10" class="question-box border-2 border-slate-200 rounded-xl p-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 leading-loose">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 10</span>
+            Lucy's sports day is in
+            <select id="q10" class="px-3 py-1.5 text-sm sm:text-base font-bold text-blue-700 border-2 border-blue-500 rounded-lg bg-blue-50 cursor-pointer outline-none mx-1">
+              <option value="">-- Chọn --</option>
+              <option value="June">June</option>
+              <option value="July">July</option>
+              <option value="August">August</option>
+            </select>
+            .
+          </div>
+          <div id="fb-q10" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+      </div>
+
+      <!-- PART 3: WRITING & ĐIỀN KHUYẾT -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 mb-6 shadow-md">
+        <div class="bg-gradient-to-r from-blue-600 to-blue-500 text-white px-4 py-3 rounded-xl text-base sm:text-lg font-extrabold mb-4">
+          PART 3: WRITING &amp; ĐIỀN KHUYẾT (10 câu)
+        </div>
+
+        <h3 class="text-base sm:text-lg font-extrabold text-blue-800 pb-2 mb-4 border-b-2 border-dashed border-slate-300">
+          A. Bấm vào các từ gợi ý để sắp xếp thành câu hoàn chỉnh (Bấm vào từ trong khung kết quả để trả lại):
+        </h3>
+        <div id="orderingContainer" class="mb-6"></div>
+
+        <h3 class="text-base sm:text-lg font-extrabold text-blue-800 pb-2 mb-4 border-b-2 border-dashed border-slate-300">
+          B. Chọn từ thích hợp từ menu xổ xuống để hoàn thành mỗi câu sau:
+        </h3>
+        <div class="flex flex-wrap justify-center gap-2.5 bg-emerald-50 border-2 border-emerald-300 p-3.5 rounded-xl mb-5">
+          <span class="bg-emerald-600 text-white font-bold px-3.5 py-1 rounded-full text-sm">Is</span>
+          <span class="bg-emerald-600 text-white font-bold px-3.5 py-1 rounded-full text-sm">in</span>
+          <span class="bg-emerald-600 text-white font-bold px-3.5 py-1 rounded-full text-sm">isn't</span>
+          <span class="bg-emerald-600 text-white font-bold px-3.5 py-1 rounded-full text-sm">it</span>
+          <span class="bg-emerald-600 text-white font-bold px-3.5 py-1 rounded-full text-sm">March</span>
+        </div>
+
+        <!-- Question 16 -->
+        <div id="box-q16" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 leading-loose">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 16</span>
+            <select id="q16" class="px-3 py-1.5 text-sm sm:text-base font-bold text-blue-700 border-2 border-blue-500 rounded-lg bg-blue-50 cursor-pointer outline-none mx-1">
+              <option value="">-- Chọn từ --</option>
+              <option value="Is">Is</option>
+              <option value="in">in</option>
+              <option value="isn't">isn't</option>
+              <option value="it">it</option>
+              <option value="March">March</option>
+            </select>
+            your sports day in July? – Yes, it is.
+          </div>
+          <div id="fb-q16" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Question 17 -->
+        <div id="box-q17" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 leading-loose">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 17</span>
+            Our sports day is
+            <select id="q17" class="px-3 py-1.5 text-sm sm:text-base font-bold text-blue-700 border-2 border-blue-500 rounded-lg bg-blue-50 cursor-pointer outline-none mx-1">
+              <option value="">-- Chọn từ --</option>
+              <option value="Is">Is</option>
+              <option value="in">in</option>
+              <option value="isn't">isn't</option>
+              <option value="it">it</option>
+              <option value="March">March</option>
+            </select>
+            June.
+          </div>
+          <div id="fb-q17" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Question 18 -->
+        <div id="box-q18" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 leading-loose">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 18</span>
+            Is your sports day in August? – Yes,
+            <select id="q18" class="px-3 py-1.5 text-sm sm:text-base font-bold text-blue-700 border-2 border-blue-500 rounded-lg bg-blue-50 cursor-pointer outline-none mx-1">
+              <option value="">-- Chọn từ --</option>
+              <option value="Is">Is</option>
+              <option value="in">in</option>
+              <option value="isn't">isn't</option>
+              <option value="it">it</option>
+              <option value="March">March</option>
+            </select>
+            is.
+          </div>
+          <div id="fb-q18" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Question 19 -->
+        <div id="box-q19" class="question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 leading-loose">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 19</span>
+            Is your sports day in February? – No, it
+            <select id="q19" class="px-3 py-1.5 text-sm sm:text-base font-bold text-blue-700 border-2 border-blue-500 rounded-lg bg-blue-50 cursor-pointer outline-none mx-1">
+              <option value="">-- Chọn từ --</option>
+              <option value="Is">Is</option>
+              <option value="in">in</option>
+              <option value="isn't">isn't</option>
+              <option value="it">it</option>
+              <option value="March">March</option>
+            </select>
+            .
+          </div>
+          <div id="fb-q19" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Question 20 -->
+        <div id="box-q20" class="question-box border-2 border-slate-200 rounded-xl p-4 transition">
+          <div class="font-bold text-base sm:text-lg text-slate-900 leading-loose">
+            <span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question 20</span>
+            My sports day is not in July. It's in
+            <select id="q20" class="px-3 py-1.5 text-sm sm:text-base font-bold text-blue-700 border-2 border-blue-500 rounded-lg bg-blue-50 cursor-pointer outline-none mx-1">
+              <option value="">-- Chọn từ --</option>
+              <option value="Is">Is</option>
+              <option value="in">in</option>
+              <option value="isn't">isn't</option>
+              <option value="it">it</option>
+              <option value="March">March</option>
+            </select>
+            .
+          </div>
+          <div id="fb-q20" class="hidden mt-3 p-3 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+      </div>
+
+      <!-- NÚT HÀNH ĐỘNG (NỘP BÀI & THOÁT) -->
+      <div class="flex flex-wrap justify-center gap-4 mt-8">
+        <button
+          type="button"
+          id="btnSubmit"
+          onclick="submitQuiz()"
+          class="px-10 py-4 text-lg font-extrabold text-white uppercase tracking-wide rounded-2xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-700 hover:to-green-700 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          NỘP BÀI
+        </button>
+        <button
+          type="button"
+          id="btnExit"
+          onclick="exitQuiz()"
+          class="hidden px-10 py-4 text-lg font-extrabold text-white uppercase tracking-wide rounded-2xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition cursor-pointer"
+        >
+          THOÁT
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Cấu hình Webhook Google Apps Script cố định
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzy3KT-3W1lqrfN8Mxky-KiACNd4UNNj1L87OdTE8hoTHPJlLsACOfdmSVFD6aUlCDklg/exec";
+    const EXAM_TITLE = "Phiếu Bài Tập Tuần 14 - Unit 9 (Lesson 1)";
+
+    // Theo dõi thời gian làm bài & giám sát rời tab ngầm
+    const startTimeMs = Date.now();
+    let cheatViolations = 0;
+    const cheatLogs = [];
+    let isSubmitted = false;
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && !isSubmitted) {
+        cheatViolations++;
+        const timeStr = new Date().toLocaleTimeString("vi-VN");
+        cheatLogs.push(`Rời màn hình lúc ${timeStr}`);
+        const countText = document.getElementById("cheatCountText");
+        if (countText) {
+          countText.textContent = cheatViolations;
+        }
+      }
+    });
+
+    // Dữ liệu 5 câu hỏi sắp xếp từ (Question 11 - Question 15)
+    const orderingQuestions = [
+      {
+        id: "q11",
+        num: 11,
+        prompt: "Sắp xếp từ: sports / Is / in / day / your / May / ?",
+        words: ["sports", "Is", "in", "day", "your", "May", "?"],
+        answer: "Is your sports day in May ?",
+        displayAnswer: "Is your sports day in May?",
+        explanation: "Mẫu câu hỏi xác nhận thời gian diễn ra ngày hội thể thao: Is your sports day in May?"
+      },
+      {
+        id: "q12",
+        num: 12,
+        prompt: "Sắp xếp từ: is / Yes / , / it / .",
+        words: ["is", "Yes", ",", "it", "."],
+        answer: "Yes , it is .",
+        displayAnswer: "Yes, it is.",
+        explanation: "Mẫu câu trả lời đồng ý ngắn gọn: Yes, it is."
+      },
+      {
+        id: "q13",
+        num: 13,
+        prompt: "Sắp xếp từ: isn't / No / , / it / .",
+        words: ["isn't", "No", ",", "it", "."],
+        answer: "No , it isn't .",
+        displayAnswer: "No, it isn't.",
+        explanation: "Mẫu câu trả lời không đồng ý ngắn gọn: No, it isn't."
+      },
+      {
+        id: "q14",
+        num: 14,
+        prompt: "Sắp xếp từ: in / It's / April / .",
+        words: ["in", "It's", "April", "."],
+        answer: "It's in April .",
+        displayAnswer: "It's in April.",
+        explanation: "Câu giới thiệu ngày hội thể thao diễn ra vào tháng Tư: It's in April."
+      },
+      {
+        id: "q15",
+        num: 15,
+        prompt: "Sắp xếp từ: sports / play / We / and / games / many / .",
+        words: ["sports", "play", "We", "and", "games", "many", "."],
+        answer: "We play many sports and games .",
+        altAnswer: "We play many games and sports .",
+        displayAnswer: "We play many sports and games.",
+        explanation: "Câu miêu tả hoạt động trong ngày hội thể thao theo SGK: We play many sports and games."
+      }
+    ];
+
+    // Đáp án chi tiết cho Question 1 - 10 và Question 16 - 20
+    const answerKey = {
+      q1: {
+        prompt: "Our sports day is ________ May. We play many sports and games.",
+        ans: "C",
+        display: "C. in",
+        exp: "Dùng giới từ 'in' đứng trước các tháng trong năm (in May)."
+      },
+      q2: {
+        prompt: "A: '________ your sports day in June?' – B: 'Yes, it is.'",
+        ans: "A",
+        display: "A. Is",
+        exp: "Chủ ngữ 'your sports day' là danh từ số ít nên dùng động từ to be 'Is' ở đầu câu hỏi."
+      },
+      q3: {
+        prompt: "A: 'Is your sports day in February?' – B: 'No, it ________. It's in May.'",
+        ans: "B",
+        display: "B. isn't",
+        exp: "Câu trả lời phủ định bắt đầu bằng 'No' nên đi với 'isn't'."
+      },
+      q4: {
+        prompt: "A: 'Is your sports day in July?' – B: '________'",
+        ans: "D",
+        display: "D. No, it isn't. It's in March.",
+        exp: "Cấu trúc trả lời phủ định đầy đủ theo SGK: No, it isn't. It's in [tháng]."
+      },
+      q5: {
+        prompt: "Look at the calendar (31/08). Our sports day is in ________.",
+        ans: "C",
+        display: "C. August",
+        exp: "Tháng 8 (08) trong tiếng Anh là 'August'."
+      },
+      q6: {
+        prompt: "Mai's sports day is in ________.",
+        ans: "May",
+        display: "May",
+        exp: "Theo thông tin bài đọc: 'Our sports day is in May.'"
+      },
+      q7: {
+        prompt: "What do Mai and her friends do on sports day?",
+        ans: "They play many sports and games.",
+        display: "They play many sports and games.",
+        exp: "Theo thông tin bài đọc: 'We play many sports and games in the schoolyard.'"
+      },
+      q8: {
+        prompt: "Is Nam's sports day in May?",
+        ans: "No, it isn't.",
+        display: "No, it isn't.",
+        exp: "Theo thông tin bài đọc: 'His sports day is not in May.'"
+      },
+      q9: {
+        prompt: "When is Nam's sports day?",
+        ans: "It's in April.",
+        display: "It's in April.",
+        exp: "Theo thông tin bài đọc: 'It is in April.'"
+      },
+      q10: {
+        prompt: "Lucy's sports day is in ________.",
+        ans: "August",
+        display: "August",
+        exp: "Theo thông tin bài đọc: 'And my cousin Lucy has her sports day in August.'"
+      },
+      q16: {
+        prompt: "________ your sports day in July? – Yes, it is.",
+        ans: "Is",
+        display: "Is",
+        exp: "Đứng đầu câu hỏi nghi vấn với chủ ngữ số ít 'your sports day'."
+      },
+      q17: {
+        prompt: "Our sports day is ________ June.",
+        ans: "in",
+        display: "in",
+        exp: "Giới từ 'in' đứng trước các tháng trong năm (June)."
+      },
+      q18: {
+        prompt: "Is your sports day in August? – Yes, ________ is.",
+        ans: "it",
+        display: "it",
+        exp: "Đại từ 'it' thay thế cho cụm 'your sports day' trong câu trả lời ngắn Yes, it is."
+      },
+      q19: {
+        prompt: "Is your sports day in February? – No, it ________.",
+        ans: "isn't",
+        display: "isn't",
+        exp: "Dạng phủ định đi với 'No, it isn't'."
+      },
+      q20: {
+        prompt: "My sports day is not in July. It's in ________.",
+        ans: "March",
+        display: "March",
+        exp: "Tên tháng trong năm (March) đứng sau giới từ 'in'."
+      }
+    };
+
+    // Tạo giao diện bấm chọn sắp xếp từ
+    function renderOrderingQuestions() {
+      const container = document.getElementById("orderingContainer");
+      container.innerHTML = "";
+
+      orderingQuestions.forEach((q) => {
+        const box = document.createElement("div");
+        box.className = "question-box border-2 border-slate-200 rounded-xl p-4 mb-4 transition";
+        box.id = `box-${q.id}`;
+
+        const title = document.createElement("div");
+        title.className = "font-bold text-base sm:text-lg text-slate-900 mb-3";
+        title.innerHTML = `<span class="inline-block bg-blue-600 text-white px-2.5 py-0.5 rounded-lg text-xs sm:text-sm mr-1.5">Question ${q.num}</span> Sắp xếp các từ sau thành câu đúng:`;
+
+        const dropzone = document.createElement("div");
+        dropzone.className = "min-h-[52px] border-2 border-dashed border-blue-400 bg-slate-50 rounded-xl p-2.5 flex flex-wrap gap-2 items-center mb-3";
+        dropzone.id = `drop-${q.id}`;
+
+        const placeholder = document.createElement("span");
+        placeholder.className = "text-slate-400 text-sm italic placeholder-hint";
+        placeholder.textContent = "Bấm vào các từ bên dưới để xếp thành câu hoàn chỉnh...";
+        dropzone.appendChild(placeholder);
+
+        const pool = document.createElement("div");
+        pool.className = "flex flex-wrap gap-2";
+        pool.id = `pool-${q.id}`;
+
+        q.words.forEach((word, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "word-chip bg-indigo-50 text-indigo-900 border-2 border-indigo-300 rounded-xl px-3.5 py-1.5 text-sm sm:text-base font-bold cursor-pointer hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition select-none";
+          btn.textContent = word;
+          btn.dataset.word = word;
+          btn.dataset.idx = idx;
+
+          btn.addEventListener("click", () => {
+            if (isSubmitted) return;
+            if (btn.parentElement === pool) {
+              dropzone.appendChild(btn);
+              btn.classList.remove("bg-indigo-50", "text-indigo-900", "border-indigo-300");
+              btn.classList.add("bg-blue-600", "text-white", "border-blue-700");
+            } else {
+              pool.appendChild(btn);
+              btn.classList.remove("bg-blue-600", "text-white", "border-blue-700");
+              btn.classList.add("bg-indigo-50", "text-indigo-900", "border-indigo-300");
+            }
+            const hasWords = dropzone.querySelectorAll("button.word-chip").length > 0;
+            placeholder.style.display = hasWords ? "none" : "inline";
+          });
+
+          pool.appendChild(btn);
+        });
+
+        const fb = document.createElement("div");
+        fb.className = "hidden mt-3 p-3 rounded-xl text-sm leading-relaxed";
+        fb.id = `fb-${q.id}`;
+
+        box.appendChild(title);
+        box.appendChild(dropzone);
+        box.appendChild(pool);
+        box.appendChild(fb);
+        container.appendChild(box);
+      });
+    }
+
+    function showError(msg) {
+      const errorBanner = document.getElementById("errorBanner");
+      errorBanner.textContent = msg;
+      errorBanner.classList.remove("hidden");
+      document.getElementById("topHeader").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function formatDuration(ms) {
+      const totalSec = Math.max(1, Math.floor(ms / 1000));
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${mins} phút ${secs} giây`;
+    }
+
+    // Xử lý NỘP BÀI: Kiểm tra thông tin -> Chống nộp trùng -> Chấm điểm -> Gửi Google Sheets
+    async function submitQuiz() {
+      if (isSubmitted) return;
+
+      const nameInput = document.getElementById("studentName");
+      const classSelect = document.getElementById("studentClass");
+      const errorBanner = document.getElementById("errorBanner");
+      const btnSubmit = document.getElementById("btnSubmit");
+
+      const studentName = nameInput.value.trim();
+      const studentClass = classSelect.value;
+
+      if (!studentName || !studentClass) {
+        showError("⚠️ Em vui lòng nhập đầy đủ 'Họ và tên học sinh' và chọn 'Lớp' trước khi nộp bài nhé!");
+        if (!studentName) nameInput.focus();
+        else classSelect.focus();
+        return;
+      }
+
+      errorBanner.classList.add("hidden");
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = "ĐANG KIỂM TRA...";
+
+      // Kiểm tra học sinh đã nộp bài trước đó trên Google Sheets chưa
+      try {
+        const checkUrl = `${SCRIPT_URL}?action=check&name=${encodeURIComponent(studentName)}&class=${encodeURIComponent(studentClass)}`;
+        const checkRes = await fetch(checkUrl, { method: "GET" });
+        const checkData = await checkRes.json();
+        if (checkData && checkData.status === "exists") {
+          btnSubmit.disabled = false;
+          btnSubmit.textContent = "NỘP BÀI";
+          showError(`🚫 Em "${studentName}" (Lớp ${studentClass}) đã nộp bài trước đó trên hệ thống rồi! Mỗi học sinh chỉ được nộp bài 1 lần.`);
+          return;
+        }
+      } catch (errCheck) {
+        // Tiếp tục nộp bài nếu kết nối kiểm tra tạm gián đoạn
+      }
+
+      isSubmitted = true;
+      let correctCount = 0;
+      const detailsList = [];
+
+      // Chấm Q1 - Q5 (Radio)
+      for (let i = 1; i <= 5; i++) {
+        const qKey = `q${i}`;
+        const selected = document.querySelector(`input[name="${qKey}"]:checked`);
+        const userVal = selected ? selected.value : "";
+        const isCorrect = userVal === answerKey[qKey].ans;
+        if (isCorrect) correctCount++;
+
+        markQuestion(qKey, isCorrect, answerKey[qKey].display, answerKey[qKey].exp);
+        detailsList.push({
+          questionPrompt: answerKey[qKey].prompt,
+          studentAnswer: userVal || "Chưa trả lời",
+          correctAnswer: answerKey[qKey].display,
+          isCorrect: isCorrect
+        });
+      }
+
+      // Chấm Q6 - Q10 (Reading Select)
+      for (let i = 6; i <= 10; i++) {
+        const qKey = `q${i}`;
+        const el = document.getElementById(qKey);
+        const userVal = el.value;
+        const isCorrect = userVal === answerKey[qKey].ans;
+        if (isCorrect) correctCount++;
+
+        markQuestion(qKey, isCorrect, answerKey[qKey].display, answerKey[qKey].exp);
+        detailsList.push({
+          questionPrompt: answerKey[qKey].prompt,
+          studentAnswer: userVal || "Chưa trả lời",
+          correctAnswer: answerKey[qKey].display,
+          isCorrect: isCorrect
+        });
+      }
+
+      // Chấm Q11 - Q15 (Word Ordering)
+      orderingQuestions.forEach((q) => {
+        const dropzone = document.getElementById(`drop-${q.id}`);
+        const chosenWords = Array.from(dropzone.querySelectorAll("button.word-chip")).map((btn) => btn.dataset.word);
+        const userSentence = chosenWords.join(" ");
+        const isCorrect = userSentence === q.answer || (q.altAnswer && userSentence === q.altAnswer);
+        if (isCorrect) correctCount++;
+
+        markQuestion(q.id, isCorrect, q.displayAnswer, q.explanation);
+        detailsList.push({
+          questionPrompt: q.prompt,
+          studentAnswer: userSentence || "Chưa trả lời",
+          correctAnswer: q.displayAnswer,
+          isCorrect: isCorrect
+        });
+      });
+
+      // Chấm Q16 - Q20 (Fill-in Select)
+      for (let i = 16; i <= 20; i++) {
+        const qKey = `q${i}`;
+        const el = document.getElementById(qKey);
+        const userVal = el.value;
+        const isCorrect = userVal === answerKey[qKey].ans;
+        if (isCorrect) correctCount++;
+
+        markQuestion(qKey, isCorrect, answerKey[qKey].display, answerKey[qKey].exp);
+        detailsList.push({
+          questionPrompt: answerKey[qKey].prompt,
+          studentAnswer: userVal || "Chưa trả lời",
+          correctAnswer: answerKey[qKey].display,
+          isCorrect: isCorrect
+        });
+      }
+
+      // Khóa toàn bộ input và nút chọn sau khi nộp
+      nameInput.disabled = true;
+      classSelect.disabled = true;
+      document.querySelectorAll("#quizForm input, #quizForm select, #quizForm button.word-chip").forEach((el) => {
+        el.disabled = true;
+      });
+
+      // Tính điểm (0.5 điểm/câu, tối đa 10)
+      const numericScore = Number((correctCount * 0.5).toFixed(1));
+      const timeSpentStr = formatDuration(Date.now() - startTimeMs);
+      const submissionTimeStr = new Date().toLocaleString("vi-VN");
+
+      let praise = "";
+      if (correctCount >= 18) {
+        praise = "🌟 Xuất sắc! Em nắm rất vững từ vựng và mẫu câu Unit 9!";
+      } else if (correctCount >= 14) {
+        praise = "👏 Giỏi lắm! Em làm bài rất tốt, cố gắng phát huy nhé!";
+      } else if (correctCount >= 10) {
+        praise = "👍 Đạt yêu cầu! Em hãy xem lại các câu sai bên dưới để nhớ bài lâu hơn nhé!";
+      } else {
+        praise = "💪 Cố gắng lên nhé! Em hãy đọc kỹ phần giải thích bên dưới và ôn lại Unit 9 nhé!";
+      }
+
+      // Hiển thị bảng tổng kết
+      document.getElementById("resName").textContent = studentName;
+      document.getElementById("resClass").textContent = studentClass;
+      document.getElementById("resCorrect").textContent = `${correctCount} / 20`;
+      document.getElementById("resScore").textContent = `${numericScore} điểm`;
+      document.getElementById("resPraise").textContent = praise;
+
+      const resultCard = document.getElementById("resultCard");
+      resultCard.classList.remove("hidden");
+
+      // Ẩn nút NỘP BÀI, hiện nút THOÁT
+      btnSubmit.classList.add("hidden");
+      document.getElementById("btnExit").classList.remove("hidden");
+
+      resultCard.scrollIntoView({ behavior: "smooth" });
+
+      // Đóng gói dữ liệu gửi lên Google Apps Script (tương thích 100% với doPost)
+      const cheatStatusText = cheatViolations > 0 ? `CẢNH BÁO (${cheatViolations} vi phạm)` : "An toàn (0 vi phạm)";
+      const cheatDetailsText = cheatLogs.length > 0 ? cheatLogs.join("; ") : "Không có vi phạm";
+
+      const syncBox = document.getElementById("syncStatusBox");
+      try {
+        // Đóng gói đầy đủ tham số & chi tiết 20 câu khớp 100% với Google Apps Script doPost
+        const payload = {
+          "Họ và tên": studentName,
+          "Lớp": studentClass,
+          "Thời gian": submissionTimeStr,
+          "Điểm": numericScore,
+          "Số câu đúng": `${correctCount} / 20`,
+          "Thời_Gian_Làm_Bài": timeSpentStr,
+          "Số_Lần_Vi_Phạm": cheatViolations,
+          "Trạng_Thái_Gian_Lận": cheatStatusText,
+          "Chi_Tiết_Vi_Phạm": cheatDetailsText,
+          "Tên_Đề": EXAM_TITLE,
+          details: detailsList
+        };
+
+        const formBody = new URLSearchParams();
+        formBody.append("Họ và tên", studentName);
+        formBody.append("Lớp", studentClass);
+        formBody.append("Thời gian", submissionTimeStr);
+        formBody.append("Điểm", String(numericScore));
+        formBody.append("Số câu đúng", `${correctCount} / 20`);
+        formBody.append("Thời_Gian_Làm_Bài", timeSpentStr);
+        formBody.append("Số_Lần_Vi_Phạm", String(cheatViolations));
+        formBody.append("Trạng_Thái_Gian_Lận", cheatStatusText);
+        formBody.append("Chi_Tiết_Vi_Phạm", cheatDetailsText);
+        formBody.append("Tên_Đề", EXAM_TITLE);
+
+        detailsList.forEach((item, idx) => {
+          const qNum = idx + 1;
+          formBody.append(`Câu_${qNum}`, item.questionPrompt);
+          formBody.append(`Câu_${qNum}_Status`, item.isCorrect ? "CORRECT" : "WRONG");
+          formBody.append(`Câu_${qNum}_StudentAns`, item.studentAnswer);
+          formBody.append(`Câu_${qNum}_CorrectAns`, item.correctAnswer);
+        });
+
+        // Gửi qua URLSearchParams để tương thích hoàn hảo với redirect 302 của Google Apps Script
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+          },
+          body: formBody.toString()
+        });
+
+        syncBox.className = "text-sm font-semibold px-4 py-2 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200";
+        syncBox.textContent = "✅ Đã lưu điểm và chi tiết bài làm của em lên hệ thống của Thầy/Cô!";
+      } catch (postErr) {
+        syncBox.className = "text-sm font-semibold px-4 py-2 rounded-lg bg-amber-50 text-amber-800 border border-amber-200";
+        syncBox.textContent = "⚠️ Không thể kết nối mạng để gửi điểm tự động. Em hãy chụp màn hình kết quả này gửi Thầy/Cô nhé!";
+      }
+    }
+
+    // Tô màu đúng/sai và hiển thị đáp án + giải thích dưới mỗi câu
+    function markQuestion(qId, isCorrect, correctDisplay, explanation) {
+      const box = document.getElementById(`box-${qId}`);
+      const fb = document.getElementById(`fb-${qId}`);
+
+      box.classList.remove("border-slate-200", "border-emerald-500", "bg-emerald-50/40", "border-red-500", "bg-red-50/40");
+      if (isCorrect) {
+        box.classList.add("border-emerald-500", "bg-emerald-50/40");
+        fb.className = "mt-3 p-3 rounded-xl text-sm leading-relaxed bg-emerald-100 text-emerald-950 border-l-4 border-emerald-600";
+      } else {
+        box.classList.add("border-red-500", "bg-red-50/40");
+        fb.className = "mt-3 p-3 rounded-xl text-sm leading-relaxed bg-red-100 text-red-950 border-l-4 border-red-600";
+      }
+
+      fb.classList.remove("hidden");
+      fb.innerHTML = `
+        <strong>${isCorrect ? "✅ Chính xác!" : "❌ Chưa đúng!"}</strong>
+        Đáp án đúng: <strong>${correctDisplay}</strong><br/>
+        <em>Giải thích:</em> ${explanation}
+      `;
+    }
+
+    // Xử lý nút THOÁT: Tắt hẳn cửa sổ/tab trình duyệt
+    function exitQuiz() {
+      try {
+        window.open("", "_self");
+        window.close();
+      } catch (e) {}
+
+      // Màn hình dự phòng nếu trình duyệt chặn lệnh window.close() đối với tab mở trực tiếp
+      setTimeout(() => {
+        document.body.innerHTML = `
+          <div class="min-h-screen flex items-center justify-center p-4">
+            <div class="max-w-md w-full bg-white rounded-3xl p-8 text-center shadow-2xl border-t-8 border-blue-600 animate-pop">
+              <div class="text-5xl mb-4">👋</div>
+              <h2 class="text-2xl font-black text-slate-800 mb-2">ĐÃ THOÁT BÀI LÀM</h2>
+              <p class="text-slate-600 font-medium mb-6 leading-relaxed">
+                Cảm ơn em đã hoàn thành phiếu bài tập!<br/>
+                Em có thể bấm dấu <strong>(✕)</strong> trên thanh tiêu đề trình duyệt để đóng cửa sổ này.
+              </p>
+              <button 
+                type="button" 
+                onclick="window.open('', '_self'); window.close();" 
+                class="w-full py-3.5 px-6 bg-red-600 hover:bg-red-700 text-white font-extrabold rounded-xl shadow-lg transition cursor-pointer"
+              >
+                ĐÓNG CỬA SỔ
+              </button>
+            </div>
+          </div>
+        `;
+      }, 150);
+    }
+
+    // Khởi tạo giao diện khi tải trang
+    renderOrderingQuestions();
+  </script>
+</body>
+</html>
