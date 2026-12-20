@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phiếu bài tập Tiếng Anh Tuần 15 - Lớp 4</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 100%);
+      color: #1e293b;
+      padding: 20px 12px 50px;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+      border: 3px solid #38bdf8;
+    }
+    .header {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .header h1 {
+      font-size: 28px;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .header p {
+      font-size: 16px;
+      opacity: 0.95;
+    }
+    .student-form {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+      padding: 20px 24px;
+      background: #f0f9ff;
+      border-bottom: 2px dashed #7dd3fc;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      color: #0369a1;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 16px;
+      border: 2px solid #93c5fd;
+      border-radius: 10px;
+      outline: none;
+      background: #ffffff;
+      transition: 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+    .error-banner {
+      display: none;
+      margin: 16px 24px 0;
+      padding: 12px 16px;
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 2px solid #f87171;
+      border-radius: 10px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .result-summary {
+      display: none;
+      margin: 20px 24px 0;
+      padding: 22px;
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border: 3px solid #10b981;
+      border-radius: 16px;
+      text-align: center;
+    }
+    .result-summary h2 {
+      color: #047857;
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    .result-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin: 12px 0;
+    }
+    .result-badge {
+      background: #ffffff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+    .result-praise {
+      font-size: 18px;
+      font-weight: 700;
+      color: #065f46;
+      margin-top: 8px;
+    }
+    .send-status {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #047857;
+    }
+    .content {
+      padding: 24px;
+    }
+    .part-title {
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 10px 16px;
+      border-left: 6px solid #2563eb;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 800;
+      margin: 24px 0 10px;
+    }
+    .part-title:first-child {
+      margin-top: 0;
+    }
+    .instruction {
+      font-style: italic;
+      color: #475569;
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+    .reading-passage {
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-size: 17px;
+      margin-bottom: 18px;
+      color: #451a03;
+      line-height: 1.75;
+    }
+    .question-card {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      transition: 0.2s;
+    }
+    .question-card.correct {
+      background: #f0fdf4;
+      border-color: #22c55e;
+    }
+    .question-card.wrong {
+      background: #fef2f2;
+      border-color: #ef4444;
+    }
+    .question-text {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+    .options-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .option-label:hover {
+      background: #eff6ff;
+      border-color: #3b82f6;
+    }
+    .option-label input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+    .inline-select {
+      padding: 6px 12px;
+      font-size: 16px;
+      font-weight: 600;
+      border: 2px solid #38bdf8;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #0f172a;
+      margin: 0 4px;
+      cursor: pointer;
+    }
+    .scramble-answer {
+      min-height: 46px;
+      padding: 8px 12px;
+      background: #ffffff;
+      border: 2px dashed #60a5fa;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .scramble-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .word-btn {
+      padding: 8px 14px;
+      font-size: 16px;
+      font-weight: 600;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 2px solid #38bdf8;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .word-btn:hover:not(:disabled) {
+      background: #bae6fd;
+      transform: translateY(-1px);
+    }
+    .word-btn.selected {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+    .word-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    .feedback {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 15px;
+      background: #ffffff;
+      border-left: 4px solid #64748b;
+    }
+    .question-card.correct .feedback {
+      border-left-color: #16a34a;
+      color: #14532d;
+    }
+    .question-card.wrong .feedback {
+      border-left-color: #dc2626;
+      color: #7f1d1d;
+    }
+    .actions {
+      text-align: center;
+      padding: 10px 24px 32px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+    .btn {
+      padding: 16px 40px;
+      font-size: 18px;
+      font-weight: 800;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+      letter-spacing: 0.5px;
+    }
+    .btn-submit {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.3);
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.4);
+    }
+    .btn-exit {
+      display: none;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.3);
+    }
+    .btn-exit:hover {
+      transform: translateY(-2px);
+    }
+    @media (max-width: 640px) {
+      .student-form {
+        grid-template-columns: 1fr;
+      }
+      .header h1 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>PHIẾU BÀI TẬP TUẦN 15</h1>
+      <p>Unit 9: Our sports day – Lesson 3 (Tiếng Anh Lớp 4)</p>
+    </div>
+
+    <div class="student-form" id="topForm">
+      <div class="form-group">
+        <label for="studentName">Họ và tên học sinh *</label>
+        <input type="text" id="studentName" placeholder="Nhập họ và tên của em...">
+      </div>
+      <div class="form-group">
+        <label for="studentClass">Lớp *</label>
+        <select id="studentClass">
+          <option value="">-- Chọn lớp --</option>
+          <option value="1/1">1/1</option><option value="1/2">1/2</option><option value="1/3">1/3</option><option value="1/4">1/4</option><option value="1/5">1/5</option>
+          <option value="2/1">2/1</option><option value="2/2">2/2</option><option value="2/3">2/3</option><option value="2/4">2/4</option><option value="2/5">2/5</option>
+          <option value="3/1">3/1</option><option value="3/2">3/2</option><option value="3/3">3/3</option><option value="3/4">3/4</option><option value="3/5">3/5</option>
+          <option value="4/1">4/1</option><option value="4/2">4/2</option><option value="4/3">4/3</option><option value="4/4">4/4</option><option value="4/5">4/5</option>
+          <option value="5/1">5/1</option><option value="5/2">5/2</option><option value="5/3">5/3</option><option value="5/4">5/4</option><option value="5/5">5/5</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="error-banner" id="errorBanner"></div>
+
+    <div class="result-summary" id="resultSummary">
+      <h2>🎉 KẾT QUẢ BÀI LÀM 🎉</h2>
+      <div class="result-grid">
+        <div class="result-badge">Học sinh: <span id="resName"></span></div>
+        <div class="result-badge">Lớp: <span id="resClass"></span></div>
+        <div class="result-badge">Số câu đúng: <span id="resCorrect"></span> / 20</div>
+        <div class="result-badge">Điểm số: <span id="resScore"></span> / 10</div>
+      </div>
+      <div class="result-praise" id="resPraise"></div>
+      <div class="send-status" id="sendStatus">Đang gửi kết quả về Google Sheets...</div>
+    </div>
+
+    <form id="quizForm" class="content" onsubmit="return false;">
+      <!-- PART 1 -->
+      <div class="part-title">PART 1: MCQ &amp; KHOANH CHỌN (5 câu)</div>
+      <p class="instruction">Chọn đáp án đúng nhất để hoàn thành câu.</p>
+
+      <div class="question-card" id="card-1">
+        <div class="question-text">1. Our sports day is in _______.</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q1" value="A"> A. February</label>
+          <label class="option-label"><input type="radio" name="q1" value="B"> B. cycling</label>
+          <label class="option-label"><input type="radio" name="q1" value="C"> C. playground</label>
+          <label class="option-label"><input type="radio" name="q1" value="D"> D. badminton</label>
+        </div>
+        <div class="feedback" id="fb-1"></div>
+      </div>
+
+      <div class="question-card" id="card-2">
+        <div class="question-text">2. My birthday is in _______.</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q2" value="A"> A. football</label>
+          <label class="option-label"><input type="radio" name="q2" value="B"> B. July</label>
+          <label class="option-label"><input type="radio" name="q2" value="C"> C. pupils</label>
+          <label class="option-label"><input type="radio" name="q2" value="D"> D. games</label>
+        </div>
+        <div class="feedback" id="fb-2"></div>
+      </div>
+
+      <div class="question-card" id="card-3">
+        <div class="question-text">3. Is your sports day in _______?</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q3" value="A"> A. basketball</label>
+          <label class="option-label"><input type="radio" name="q3" value="B"> B. teachers</label>
+          <label class="option-label"><input type="radio" name="q3" value="C"> C. December</label>
+          <label class="option-label"><input type="radio" name="q3" value="D"> D. fun</label>
+        </div>
+        <div class="feedback" id="fb-3"></div>
+      </div>
+
+      <div class="question-card" id="card-4">
+        <div class="question-text">4. I like _______.</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q4" value="A"> A. May</label>
+          <label class="option-label"><input type="radio" name="q4" value="B"> B. June</label>
+          <label class="option-label"><input type="radio" name="q4" value="C"> C. December</label>
+          <label class="option-label"><input type="radio" name="q4" value="D"> D. cycling</label>
+        </div>
+        <div class="feedback" id="fb-4"></div>
+      </div>
+
+      <div class="question-card" id="card-5">
+        <div class="question-text">5. When's your sports day? – It's _______ July.</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q5" value="A"> A. on</label>
+          <label class="option-label"><input type="radio" name="q5" value="B"> B. in</label>
+          <label class="option-label"><input type="radio" name="q5" value="C"> C. at</label>
+          <label class="option-label"><input type="radio" name="q5" value="D"> D. play</label>
+        </div>
+        <div class="feedback" id="fb-5"></div>
+      </div>
+
+      <!-- PART 2 -->
+      <div class="part-title">PART 2: READING &amp; MENU XỔ XUỐNG (5 câu)</div>
+      <p class="instruction">Đọc đoạn văn sau và trả lời các câu hỏi bên dưới.</p>
+
+      <div class="reading-passage">
+        Our sports day is in November. It is in the school playground. There are many pupils and teachers. We play different sports and games. The boys play badminton. The girls play football. The teachers play basketball. It is a lot of fun!
+      </div>
+
+      <div class="question-card" id="card-6">
+        <div class="question-text">6. The sports day is in December.</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q6" value="A"> A. True</label>
+          <label class="option-label"><input type="radio" name="q6" value="B"> B. False</label>
+        </div>
+        <div class="feedback" id="fb-6"></div>
+      </div>
+
+      <div class="question-card" id="card-7">
+        <div class="question-text">7. The sports day is in the school gym.</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q7" value="A"> A. True</label>
+          <label class="option-label"><input type="radio" name="q7" value="B"> B. False</label>
+        </div>
+        <div class="feedback" id="fb-7"></div>
+      </div>
+
+      <div class="question-card" id="card-8">
+        <div class="question-text">8. What do the boys play?</div>
+        <div class="options-list">
+          <label class="option-label"><input type="radio" name="q8" value="A"> A. football</label>
+          <label class="option-label"><input type="radio" name="q8" value="B"> B. basketball</label>
+          <label class="option-label"><input type="radio" name="q8" value="C"> C. badminton</label>
+          <label class="option-label"><input type="radio" name="q8" value="D"> D. cycling</label>
+        </div>
+        <div class="feedback" id="fb-8"></div>
+      </div>
+
+      <div class="question-card" id="card-9">
+        <div class="question-text">
+          9. The girls play
+          <select id="q9" class="inline-select">
+            <option value="">-- chọn --</option>
+            <option value="football">football</option>
+            <option value="basketball">basketball</option>
+            <option value="badminton">badminton</option>
+          </select>.
+        </div>
+        <div class="feedback" id="fb-9"></div>
+      </div>
+
+      <div class="question-card" id="card-10">
+        <div class="question-text">
+          10. The
+          <select id="q10" class="inline-select">
+            <option value="">-- chọn --</option>
+            <option value="pupils">pupils</option>
+            <option value="boys">boys</option>
+            <option value="teachers">teachers</option>
+          </select>
+          play basketball.
+        </div>
+        <div class="feedback" id="fb-10"></div>
+      </div>
+
+      <!-- PART 3 -->
+      <div class="part-title">PART 3: WRITING &amp; ĐIỀN KHUYẾT (10 câu)</div>
+      <p class="instruction">Bấm vào các từ bên dưới theo đúng thứ tự để sắp xếp thành câu hoàn chỉnh (Câu 11–15). Bấm lại từ trong khung kết quả để bỏ chọn.</p>
+
+      <div class="question-card" id="card-11">
+        <div class="question-text">11. Sắp xếp thành câu hoàn chỉnh:</div>
+        <div class="scramble-answer" id="ans-11"></div>
+        <div class="scramble-pool" id="pool-11"></div>
+        <div class="feedback" id="fb-11"></div>
+      </div>
+
+      <div class="question-card" id="card-12">
+        <div class="question-text">12. Sắp xếp thành câu hoàn chỉnh:</div>
+        <div class="scramble-answer" id="ans-12"></div>
+        <div class="scramble-pool" id="pool-12"></div>
+        <div class="feedback" id="fb-12"></div>
+      </div>
+
+      <div class="question-card" id="card-13">
+        <div class="question-text">13. Sắp xếp thành câu hoàn chỉnh:</div>
+        <div class="scramble-answer" id="ans-13"></div>
+        <div class="scramble-pool" id="pool-13"></div>
+        <div class="feedback" id="fb-13"></div>
+      </div>
+
+      <div class="question-card" id="card-14">
+        <div class="question-text">14. Sắp xếp thành câu hoàn chỉnh:</div>
+        <div class="scramble-answer" id="ans-14"></div>
+        <div class="scramble-pool" id="pool-14"></div>
+        <div class="feedback" id="fb-14"></div>
+      </div>
+
+      <div class="question-card" id="card-15">
+        <div class="question-text">15. Sắp xếp thành câu hoàn chỉnh:</div>
+        <div class="scramble-answer" id="ans-15"></div>
+        <div class="scramble-pool" id="pool-15"></div>
+        <div class="feedback" id="fb-15"></div>
+      </div>
+
+      <p class="instruction" style="margin-top: 20px;">Chọn từ thích hợp trong menu xổ xuống để điền vào chỗ trống (Câu 16–20).</p>
+
+      <div class="question-card" id="card-16">
+        <div class="question-text">
+          16. Is your sports day
+          <select id="q16" class="inline-select">
+            <option value="">-- chọn --</option>
+            <option value="in">in</option>
+            <option value="on">on</option>
+            <option value="at">at</option>
+          </select>
+          December?
+        </div>
+        <div class="feedback" id="fb-16"></div>
+      </div>
+
+      <div class="question-card" id="card-17">
+        <div class="question-text">
+          17. Our sports day is in
+          <select id="q17" class="inline-select">
+            <option value="">-- chọn --</option>
+            <option value="cycling">cycling</option>
+            <option value="football">football</option>
+            <option value="October">October</option>
+          </select>.
+        </div>
+        <div class="feedback" id="fb-17"></div>
+      </div>
+
+      <div class="question-card" id="card-18">
+        <div class="question-text">
+          18. We play sports and games in the
+          <select id="q18" class="inline-select">
+            <option value="">-- chọn --</option>
+            <option value="school playground">school playground</option>
+            <option value="birthday">birthday</option>
+            <option value="January">January</option>
+          </select>.
+        </div>
+        <div class="feedback" id="fb-18"></div>
+      </div>
+
+      <div class="question-card" id="card-19">
+        <div class="question-text">
+          19. There are many
+          <select id="q19" class="inline-select">
+            <option value="">-- chọn --</option>
+            <option value="badminton">badminton</option>
+            <option value="pupils">pupils</option>
+            <option value="fun">fun</option>
+          </select>
+          and teachers at the sports day.
+        </div>
+        <div class="feedback" id="fb-19"></div>
+      </div>
+
+      <div class="question-card" id="card-20">
+        <div class="question-text">
+          20. It is a lot of
+          <select id="q20" class="inline-select">
+            <option value="">-- chọn --</option>
+            <option value="May">May</option>
+            <option value="June">June</option>
+            <option value="fun">fun</option>
+          </select>!
+        </div>
+        <div class="feedback" id="fb-20"></div>
+      </div>
+    </form>
+
+    <div class="actions">
+      <button type="button" class="btn btn-submit" id="submitBtn" onclick="submitQuiz()">NỘP BÀI</button>
+      <button type="button" class="btn btn-exit" id="exitBtn" onclick="closeApp()">THOÁT</button>
+    </div>
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzXAdlCUzNwkbkykrWzKTsoL_aXfY-CipkMePyqT3Bx0XkipHOejfuDdqxyTFZUxkCgAw/exec";
+    const EXAM_TITLE = "Phiếu bài tập Tiếng Anh Tuần 15 - Unit 9: Our sports day (Lesson 3)";
+
+    // Theo dõi thời gian làm bài và giám sát rời tab
+    const startTime = Date.now();
+    let cheatViolations = 0;
+    const cheatLogs = [];
+    let isSubmitted = false;
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && !isSubmitted) {
+        cheatViolations++;
+        cheatLogs.push(`Rời tab lúc ${new Date().toLocaleTimeString("vi-VN")}`);
+      }
+    });
+
+    function formatTimeSpent(ms) {
+      const totalSeconds = Math.floor(ms / 1000);
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${mins} phút ${secs} giây`;
+    }
+
+    // Gửi dữ liệu khớp chính xác với Google Apps Script (doPost)
+    function sendScoreToSheet(studentName, studentClass, correctCount, score, details) {
+      const statusEl = document.getElementById("sendStatus");
+      const timeSpent = formatTimeSpent(Date.now() - startTime);
+      const submissionTime = new Date().toLocaleString("vi-VN");
+
+      const payload = {
+        studentName: studentName,
+        className: studentClass,
+        submissionTime: submissionTime,
+        score: parseFloat(score),
+        correctCount: correctCount,
+        totalQuestions: 20,
+        timeSpent: timeSpent,
+        cheatViolations: cheatViolations,
+        Trạng_Thái_Gian_Lận: cheatViolations > 0
+          ? `CẢNH BÁO (${cheatViolations} vi phạm)`
+          : "An toàn (0 vi phạm)",
+        cheatDetails: cheatLogs.length > 0 ? cheatLogs.join("; ") : "Không có vi phạm",
+        examTitle: EXAM_TITLE,
+        details: details
+      };
+
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        if (statusEl) {
+          statusEl.textContent = "✅ Đã lưu kết quả bài làm lên Google Sheets thành công!";
+        }
+      })
+      .catch((err) => {
+        console.error("Lỗi khi gửi điểm:", err);
+        if (statusEl) {
+          statusEl.style.color = "#b91c1c";
+          statusEl.textContent = "⚠️ Chưa gửi được kết quả về hệ thống. Em vui lòng chụp màn hình điểm gửi Thầy/Cô nhé.";
+        }
+      });
+    }
+
+    const scrambleData = {
+      11: {
+        words: ["is", "Our", "sports day", "December", "in", "."],
+        answer: "Our sports day is in December.",
+        explain: "Chủ ngữ + is + in + tháng."
+      },
+      12: {
+        words: ["birthday", "in", "My", "July", "is", "."],
+        answer: "My birthday is in July.",
+        explain: "Chủ ngữ + is + in + tháng."
+      },
+      13: {
+        words: ["your", "When's", "sports day", "?"],
+        answer: "When's your sports day?",
+        explain: "Mẫu câu hỏi thời gian diễn ra ngày hội thể thao."
+      },
+      14: {
+        words: ["play", "The", "boys", "badminton", "."],
+        answer: "The boys play badminton.",
+        explain: "Chủ ngữ (The boys) + động từ (play) + môn thể thao."
+      },
+      15: {
+        words: ["our", "all", "We", "love", "sports day", "."],
+        answer: "We all love our sports day.",
+        explain: "Câu kết bài viết mẫu trong phần Let's write."
+      }
+    };
+
+    const answerKey = {
+      1: { type: "radio", prompt: "Our sports day is in _______.", ans: "A", label: "A. February", explain: "in + tháng (Our sports day is in February)." },
+      2: { type: "radio", prompt: "My birthday is in _______.", ans: "B", label: "B. July", explain: "in + tháng (My birthday is in July)." },
+      3: { type: "radio", prompt: "Is your sports day in _______?", ans: "C", label: "C. December", explain: "in + tháng (Is your sports day in December?)." },
+      4: { type: "radio", prompt: "I like _______.", ans: "D", label: "D. cycling", explain: "I like + môn thể thao/hoạt động (I like cycling)." },
+      5: { type: "radio", prompt: "When's your sports day? – It's _______ July.", ans: "B", label: "B. in", explain: "Trước tháng luôn dùng giới từ in." },
+      6: { type: "radio", prompt: "The sports day is in December. (True/False)", ans: "B", label: "B. False", explain: "Bài đọc ghi rõ: \"Our sports day is in November\", không phải December." },
+      7: { type: "radio", prompt: "The sports day is in the school gym. (True/False)", ans: "B", label: "B. False", explain: "Bài đọc ghi: \"It is in the school playground\", không phải school gym." },
+      8: { type: "radio", prompt: "What do the boys play?", ans: "C", label: "C. badminton", explain: "Bài đọc ghi: \"The boys play badminton.\"" },
+      9: { type: "select", prompt: "The girls play _______.", ans: "football", label: "football", explain: "Bài đọc ghi: \"The girls play football.\"" },
+      10: { type: "select", prompt: "The _______ play basketball.", ans: "teachers", label: "teachers", explain: "Bài đọc ghi: \"The teachers play basketball.\"" },
+      11: { type: "scramble", prompt: "Sắp xếp: is / Our / sports day / December / in / .", ans: "Our sports day is in December.", label: "Our sports day is in December.", explain: "Chủ ngữ + is + in + tháng." },
+      12: { type: "scramble", prompt: "Sắp xếp: birthday / in / My / July / is / .", ans: "My birthday is in July.", label: "My birthday is in July.", explain: "Chủ ngữ + is + in + tháng." },
+      13: { type: "scramble", prompt: "Sắp xếp: your / When's / sports day / ?", ans: "When's your sports day?", label: "When's your sports day?", explain: "Mẫu câu hỏi thời gian diễn ra ngày hội thể thao." },
+      14: { type: "scramble", prompt: "Sắp xếp: play / The / boys / badminton / .", ans: "The boys play badminton.", label: "The boys play badminton.", explain: "Chủ ngữ (The boys) + động từ (play) + môn thể thao." },
+      15: { type: "scramble", prompt: "Sắp xếp: our / all / We / love / sports day / .", ans: "We all love our sports day.", label: "We all love our sports day.", explain: "Câu kết bài viết mẫu trong phần Let's write." },
+      16: { type: "select", prompt: "Is your sports day _______ December?", ans: "in", label: "in", explain: "Giới từ in đứng trước tháng (December)." },
+      17: { type: "select", prompt: "Our sports day is in _______.", ans: "October", label: "October", explain: "Chỉ tháng (October) mới đứng sau in." },
+      18: { type: "select", prompt: "We play sports and games in the _______.", ans: "school playground", label: "school playground", explain: "Nơi diễn ra hoạt động chơi thể thao là sân trường." },
+      19: { type: "select", prompt: "There are many _______ and teachers at the sports day.", ans: "pupils", label: "pupils", explain: "pupils and teachers (học sinh và giáo viên)." },
+      20: { type: "select", prompt: "It is a lot of _______!", ans: "fun", label: "fun", explain: "Cụm từ cố định trong bài: It is a lot of fun!" }
+    };
+
+    const userScramble = { 11: [], 12: [], 13: [], 14: [], 15: [] };
+
+    function initScramble() {
+      Object.keys(scrambleData).forEach(qId => {
+        const pool = document.getElementById(`pool-${qId}`);
+        const ansBox = document.getElementById(`ans-${qId}`);
+        pool.innerHTML = "";
+        ansBox.innerHTML = "";
+        userScramble[qId] = [];
+
+        scrambleData[qId].words.forEach((word, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "word-btn";
+          btn.textContent = word;
+          btn.dataset.qid = qId;
+          btn.dataset.idx = idx;
+          btn.onclick = () => toggleScrambleWord(qId, idx, word, btn);
+          pool.appendChild(btn);
+        });
+      });
+    }
+
+    function toggleScrambleWord(qId, idx, word, btn) {
+      if (isSubmitted) return;
+      const existingIndex = userScramble[qId].findIndex(item => item.idx === idx);
+      if (existingIndex === -1) {
+        userScramble[qId].push({ idx, word, btn });
+        btn.style.display = "none";
+      }
+      renderScrambleAnswer(qId);
+    }
+
+    function renderScrambleAnswer(qId) {
+      const ansBox = document.getElementById(`ans-${qId}`);
+      ansBox.innerHTML = "";
+      userScramble[qId].forEach((item, pos) => {
+        const selectedBtn = document.createElement("button");
+        selectedBtn.type = "button";
+        selectedBtn.className = "word-btn selected";
+        selectedBtn.textContent = item.word;
+        selectedBtn.disabled = isSubmitted;
+        selectedBtn.onclick = () => {
+          if (isSubmitted) return;
+          userScramble[qId].splice(pos, 1);
+          item.btn.style.display = "inline-block";
+          renderScrambleAnswer(qId);
+        };
+        ansBox.appendChild(selectedBtn);
+      });
+    }
+
+    function buildScrambleSentence(qId) {
+      const words = userScramble[qId].map(i => i.word);
+      return words.join(" ").replace(/\s+([.?])/g, "$1").trim();
+    }
+
+    function submitQuiz() {
+      const nameInput = document.getElementById("studentName");
+      const classInput = document.getElementById("studentClass");
+      const errorBanner = document.getElementById("errorBanner");
+
+      const studentName = nameInput.value.trim();
+      const studentClass = classInput.value.trim();
+
+      if (!studentName || !studentClass) {
+        errorBanner.style.display = "block";
+        errorBanner.textContent = "Vui lòng nhập đầy đủ Họ và tên và chọn Lớp trước khi nộp bài!";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      errorBanner.style.display = "none";
+      isSubmitted = true;
+
+      let correctCount = 0;
+      const details = [];
+
+      for (let i = 1; i <= 20; i++) {
+        const info = answerKey[i];
+        const card = document.getElementById(`card-${i}`);
+        const fb = document.getElementById(`fb-${i}`);
+        let isCorrect = false;
+        let studentAnswer = "Chưa trả lời";
+
+        if (info.type === "radio") {
+          const checked = document.querySelector(`input[name="q${i}"]:checked`);
+          if (checked) {
+            studentAnswer = checked.parentElement ? checked.parentElement.textContent.trim() : checked.value;
+            if (checked.value === info.ans) {
+              isCorrect = true;
+            }
+          }
+        } else if (info.type === "select") {
+          const sel = document.getElementById(`q${i}`);
+          if (sel && sel.value) {
+            studentAnswer = sel.value;
+            if (sel.value === info.ans) {
+              isCorrect = true;
+            }
+          }
+        } else if (info.type === "scramble") {
+          const userText = buildScrambleSentence(i);
+          if (userText) {
+            studentAnswer = userText;
+            if (userText === info.ans) {
+              isCorrect = true;
+            }
+          }
+        }
+
+        details.push({
+          questionPrompt: info.prompt,
+          studentAnswer: studentAnswer,
+          correctAnswer: info.label,
+          isCorrect: isCorrect
+        });
+
+        card.classList.remove("correct", "wrong");
+        if (isCorrect) {
+          correctCount++;
+          card.classList.add("correct");
+          fb.innerHTML = `<strong>✅ Chính xác!</strong> Đáp án: <strong>${info.label}</strong><br><em>Giải thích:</em> ${info.explain}`;
+        } else {
+          card.classList.add("wrong");
+          fb.innerHTML = `<strong>❌ Chưa đúng.</strong> Đáp án đúng là: <strong>${info.label}</strong><br><em>Giải thích:</em> ${info.explain}`;
+        }
+        fb.style.display = "block";
+      }
+
+      // Khóa toàn bộ ô nhập/chọn
+      document.querySelectorAll("input, select, .word-btn").forEach(el => {
+        el.disabled = true;
+      });
+
+      const score = (correctCount * 0.5).toFixed(1).replace(/\.0$/, "");
+      let praise = "";
+      if (correctCount >= 18) praise = "Xuất sắc! Em làm bài rất giỏi! 🌟";
+      else if (correctCount >= 14) praise = "Rất tốt! Cố gắng phát huy nhé! 👍";
+      else if (correctCount >= 10) praise = "Khá lắm! Em ôn thêm từ vựng để đạt điểm cao hơn nhé! 💪";
+      else praise = "Cần cố gắng thêm! Em xem lại phần giải thích bên dưới nhé! 📚";
+
+      document.getElementById("resName").textContent = studentName;
+      document.getElementById("resClass").textContent = studentClass;
+      document.getElementById("resCorrect").textContent = correctCount;
+      document.getElementById("resScore").textContent = score;
+      document.getElementById("resPraise").textContent = praise;
+      document.getElementById("resultSummary").style.display = "block";
+
+      // Gửi đầy đủ dữ liệu điểm, chi tiết 20 câu và giám sát tab về Google Sheets
+      sendScoreToSheet(studentName, studentClass, correctCount, score, details);
+
+      document.getElementById("submitBtn").style.display = "none";
+      document.getElementById("exitBtn").style.display = "inline-block";
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeApp() {
+      window.open('', '_self', '');
+      window.close();
+      setTimeout(() => {
+        document.body.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:'Segoe UI',Arial,sans-serif;background:#f0f9ff;text-align:center;padding:20px;">
+            <div>
+              <h2 style="color:#0369a1;margin-bottom:10px;font-size:24px;">Đã hoàn thành bài làm!</h2>
+              <p style="color:#475569;font-size:17px;">Em có thể đóng tab hoặc cửa sổ này lại nhé.</p>
+            </div>
+          </div>`;
+      }, 200);
+    }
+
+    initScramble();
+  </script>
+</body>
+</html>
