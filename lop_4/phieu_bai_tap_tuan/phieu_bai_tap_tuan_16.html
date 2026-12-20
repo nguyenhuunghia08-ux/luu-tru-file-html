@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phiếu bài tập Tiếng Anh Tuần 16 - Unit 10: Our summer holidays</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #fef9c3 100%);
+      color: #1e293b;
+      min-height: 100vh;
+      padding: 20px 14px 50px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* Header Card */
+    .header-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 24px 28px;
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.12);
+      border-top: 8px solid #0284c7;
+      margin-bottom: 24px;
+    }
+
+    .header-title {
+      text-align: center;
+      color: #0369a1;
+      font-size: 1.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .header-sub {
+      text-align: center;
+      color: #475569;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .student-form {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+      background: #f0f9ff;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1.5px solid #bae6fd;
+    }
+
+    @media (max-width: 600px) {
+      .student-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      color: #0c4a6e;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 2px solid #7dd3fc;
+      border-radius: 10px;
+      outline: none;
+      background: #ffffff;
+      color: #0f172a;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+    }
+
+    .status-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 8px 14px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .status-banner .badge-safe {
+      color: #059669;
+    }
+
+    .status-banner .badge-warn {
+      color: #be123c;
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #f87171;
+      border-radius: 8px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Section Card */
+    .section-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      border-left: 6px solid #0ea5e9;
+    }
+
+    .section-card.part2 {
+      border-left-color: #f59e0b;
+    }
+
+    .section-card.part3 {
+      border-left-color: #10b981;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      font-size: 0.95rem;
+      color: #64748b;
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .reading-box {
+      background: #fffbeb;
+      border: 2px dashed #fbbf24;
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #1e293b;
+      margin-bottom: 18px;
+    }
+
+    /* Question Block */
+    .question-block {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .question-block.correct {
+      background: #ecfdf5;
+      border-color: #10b981;
+    }
+
+    .question-block.incorrect {
+      background: #fef2f2;
+      border-color: #ef4444;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #0f172a;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .q-badge {
+      display: inline-block;
+      background: #0284c7;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+
+    /* Radio Options */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .option-label:hover {
+      background: #e0f2fe;
+      border-color: #0284c7;
+    }
+
+    .option-label input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #0284c7;
+      cursor: pointer;
+    }
+
+    /* Inline Select */
+    .inline-select {
+      padding: 6px 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #0369a1;
+      background: #ffffff;
+      border: 2px solid #38bdf8;
+      border-radius: 8px;
+      cursor: pointer;
+      outline: none;
+      margin: 0 4px;
+    }
+
+    .inline-select:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
+    }
+
+    /* Word Ordering */
+    .order-answer-box {
+      min-height: 48px;
+      background: #ffffff;
+      border: 2px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .order-placeholder {
+      color: #94a3b8;
+      font-size: 0.92rem;
+      font-style: italic;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .word-chip {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 2px solid #7dd3fc;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .word-chip:hover:not(:disabled) {
+      background: #bae6fd;
+      transform: translateY(-1px);
+    }
+
+    .word-chip.in-answer {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0369a1;
+    }
+
+    .word-chip:disabled {
+      cursor: not-allowed;
+      opacity: 0.75;
+    }
+
+    /* Explanation Feedback */
+    .feedback-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .question-block.correct .feedback-box {
+      display: block;
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #34d399;
+    }
+
+    .question-block.incorrect .feedback-box {
+      display: block;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #f87171;
+    }
+
+    /* Summary Card */
+    .summary-card {
+      display: none;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 28px rgba(2, 132, 199, 0.25);
+      text-align: center;
+    }
+
+    .summary-card h2 {
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 16px;
+      border-radius: 12px;
+      text-align: left;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .praise-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      background: #fef08a;
+      color: #854d0e;
+      padding: 10px 18px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .sync-status {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      color: #e0f2fe;
+      font-weight: 600;
+    }
+
+    /* Action Buttons */
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .btn {
+      padding: 15px 40px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, background-color 0.2s;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-submit {
+      background: #16a34a;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.3);
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: #15803d;
+      transform: translateY(-2px);
+    }
+
+    .btn-submit:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-exit {
+      display: none;
+      background: #dc2626;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.3);
+    }
+
+    .btn-exit:hover {
+      background: #b91c1c;
+      transform: translateY(-2px);
+    }
+
+    .exit-screen {
+      display: none;
+      max-width: 520px;
+      margin: 80px auto;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+    }
+
+    .exit-screen h2 {
+      color: #0369a1;
+      margin-bottom: 10px;
+      font-size: 1.6rem;
+    }
+
+    .exit-screen p {
+      color: #475569;
+      font-size: 1.05rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="mainApp">
+    <!-- HEADER FORM -->
+    <div class="header-card">
+      <div class="header-title">PHIẾU BÀI TẬP TUẦN 16</div>
+      <div class="header-sub">Global Success 4 • Unit 10: Our summer holidays (Lesson 1 &amp; 2)</div>
+
+      <div class="student-form">
+        <div class="form-group">
+          <label for="studentName">Họ và tên học sinh <span style="color:#dc2626;">*</span></label>
+          <input type="text" id="studentName" placeholder="Nhập họ và tên đầy đủ...">
+        </div>
+        <div class="form-group">
+          <label for="studentClass">Lớp <span style="color:#dc2626;">*</span></label>
+          <select id="studentClass">
+            <option value="">-- Chọn lớp --</option>
+            <option value="1/1">1/1</option>
+            <option value="1/2">1/2</option>
+            <option value="1/3">1/3</option>
+            <option value="1/4">1/4</option>
+            <option value="1/5">1/5</option>
+            <option value="2/1">2/1</option>
+            <option value="2/2">2/2</option>
+            <option value="2/3">2/3</option>
+            <option value="2/4">2/4</option>
+            <option value="2/5">2/5</option>
+            <option value="3/1">3/1</option>
+            <option value="3/2">3/2</option>
+            <option value="3/3">3/3</option>
+            <option value="3/4">3/4</option>
+            <option value="3/5">3/5</option>
+            <option value="4/1">4/1</option>
+            <option value="4/2">4/2</option>
+            <option value="4/3">4/3</option>
+            <option value="4/4">4/4</option>
+            <option value="4/5">4/5</option>
+            <option value="5/1">5/1</option>
+            <option value="5/2">5/2</option>
+            <option value="5/3">5/3</option>
+            <option value="5/4">5/4</option>
+            <option value="5/5">5/5</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="status-banner">
+        <span id="timerDisplay">Thời gian làm bài: 00:00</span>
+        <span id="cheatDisplay" class="badge-safe">Giám sát: An toàn (0 lần rời tab)</span>
+      </div>
+
+      <div class="error-msg" id="errorMsg">
+        Vui lòng nhập đầy đủ Họ và tên và chọn Lớp trước khi nộp bài!
+      </div>
+    </div>
+
+    <!-- RESULT SUMMARY -->
+    <div class="summary-card" id="summaryCard">
+      <h2>KẾT QUẢ BÀI LÀM</h2>
+      <div class="summary-grid">
+        <div><strong>Họ và tên:</strong> <span id="resName"></span></div>
+        <div><strong>Lớp:</strong> <span id="resClass"></span></div>
+        <div><strong>Số câu đúng:</strong> <span id="resCorrect"></span> / 20</div>
+        <div><strong>Điểm số:</strong> <span id="resScore" style="font-size:1.3rem; font-weight:800; color:#fef08a;"></span> / 10</div>
+        <div><strong>Thời gian làm:</strong> <span id="resTimeSpent"></span></div>
+        <div><strong>Giám sát rời tab:</strong> <span id="resCheat"></span></div>
+      </div>
+      <div class="praise-text" id="resPraise"></div>
+      <div class="sync-status" id="syncStatus">Đang gửi kết quả về Google Sheets...</div>
+    </div>
+
+    <!-- PART 1 -->
+    <div class="section-card">
+      <div class="section-title">PART 1: MCQ &amp; KHOANH CHỌN (Questions 1 – 5)</div>
+      <div class="section-desc">Chọn đáp án đúng nhất (A, B, C hoặc D) để hoàn thành câu.</div>
+      <div id="part1Container"></div>
+    </div>
+
+    <!-- PART 2 -->
+    <div class="section-card part2">
+      <div class="section-title">PART 2: READING &amp; CHỌN ĐÁP ÁN (Questions 6 – 10)</div>
+      <div class="section-desc">Đọc đoạn văn sau và trả lời các câu hỏi từ 6 đến 10.</div>
+      <div class="reading-box">
+        Hello! My name is Nam. Last summer, I was on a great holiday with my family. First, we were in Bangkok for three days. It was a big and sunny city. After that, my parents and I were in Tokyo. My sister, Mai, was not with us because she was in London with her friends. Last weekend, we were back home. On Saturday, I was at the campsite in the countryside. On Sunday, I was on the beach. I was very happy!
+      </div>
+      <div id="part2Container"></div>
+    </div>
+
+    <!-- PART 3 -->
+    <div class="section-card part3">
+      <div class="section-title">PART 3: WRITING &amp; ĐIỀN KHUYẾT (Questions 11 – 20)</div>
+      <div class="section-desc">Câu 11 – 15: Bấm vào từng từ để sắp xếp thành câu hoàn chỉnh. Câu 16 – 20: Chọn từ thích hợp trong menu xổ xuống.</div>
+      <div id="part3OrderContainer"></div>
+      <div id="part3SelectContainer"></div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="actions">
+      <button type="button" class="btn btn-submit" id="btnSubmit" onclick="submitQuiz()">NỘP BÀI</button>
+      <button type="button" class="btn btn-exit" id="btnExit" onclick="exitQuiz()">THOÁT</button>
+    </div>
+  </div>
+
+  <!-- FALLBACK EXIT SCREEN -->
+  <div class="exit-screen" id="exitScreen">
+    <h2>Đã hoàn thành bài làm!</h2>
+    <p>Em có thể đóng tab hoặc cửa sổ trình duyệt này lại nhé.</p>
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwvA_DTch3iMUYRhYX0mkRb30DksNzkqKDqAiV5HhPpOT1omGNSJvr5szBbPLNgHssxPw/exec";
+    const EXAM_TITLE = "Phiếu bài tập Tiếng Anh Tuần 16 - Unit 10: Our summer holidays (Lesson 1 & 2)";
+
+    const mcqQuestions = [
+      {
+        id: 1,
+        part: 1,
+        q: "Were you ______ the beach yesterday?",
+        options: [
+          { key: "A", text: "in" },
+          { key: "B", text: "on" },
+          { key: "C", text: "at" },
+          { key: "D", text: "of" }
+        ],
+        answer: "B",
+        explain: "Cụm giới từ đi với \"the beach\" là \"on the beach\"."
+      },
+      {
+        id: 2,
+        part: 1,
+        q: "A: Were you in the countryside last weekend? — B: No, I ______. I was in the mountains.",
+        options: [
+          { key: "A", text: "was" },
+          { key: "B", text: "were" },
+          { key: "C", text: "wasn't" },
+          { key: "D", text: "weren't" }
+        ],
+        answer: "C",
+        explain: "Trả lời phủ định với \"No\" và chủ ngữ \"I\": \"No, I wasn't\"."
+      },
+      {
+        id: 3,
+        part: 1,
+        q: "A: ______ were you last summer? — B: I was in Tokyo.",
+        options: [
+          { key: "A", text: "What" },
+          { key: "B", text: "Who" },
+          { key: "C", text: "When" },
+          { key: "D", text: "Where" }
+        ],
+        answer: "D",
+        explain: "Câu trả lời là địa điểm (Tokyo) nên dùng từ để hỏi \"Where\" (ở đâu)."
+      },
+      {
+        id: 4,
+        part: 1,
+        q: "I was at the ______ last weekend. I saw many giraffes and animals.",
+        options: [
+          { key: "A", text: "zoo" },
+          { key: "B", text: "beach" },
+          { key: "C", text: "city" },
+          { key: "D", text: "mountains" }
+        ],
+        answer: "A",
+        explain: "Gợi ý \"giraffes and animals\" (hươu cao cổ và các loài động vật) → \"at the zoo\"."
+      },
+      {
+        id: 5,
+        part: 1,
+        q: "A: Were you in Sydney, too? — B: Yes, I ______.",
+        options: [
+          { key: "A", text: "am" },
+          { key: "B", text: "was" },
+          { key: "C", text: "wasn't" },
+          { key: "D", text: "were" }
+        ],
+        answer: "B",
+        explain: "Trả lời khẳng định với \"Yes\" và chủ ngữ \"I\": \"Yes, I was\"."
+      },
+      {
+        id: 6,
+        part: 2,
+        q: "Where was Nam first last summer?",
+        options: [
+          { key: "A", text: "In Tokyo" },
+          { key: "B", text: "In Bangkok" },
+          { key: "C", text: "In London" },
+          { key: "D", text: "In Sydney" }
+        ],
+        answer: "B",
+        explain: "Theo câu trong bài đọc: \"First, we were in Bangkok for three days.\""
+      },
+      {
+        id: 7,
+        part: 2,
+        q: "Was Mai in Tokyo with Nam last summer?",
+        options: [
+          { key: "A", text: "Yes, she was." },
+          { key: "B", text: "No, she wasn't." },
+          { key: "C", text: "Yes, I was." },
+          { key: "D", text: "No, I wasn't." }
+        ],
+        answer: "B",
+        explain: "Theo bài đọc: \"My sister, Mai, was not with us because she was in London...\""
+      },
+      {
+        id: 8,
+        part: 2,
+        q: "Where was Nam on Saturday last weekend?",
+        options: [
+          { key: "A", text: "At the zoo" },
+          { key: "B", text: "In the mountains" },
+          { key: "C", text: "At the campsite in the countryside" },
+          { key: "D", text: "On the beach" }
+        ],
+        answer: "C",
+        explain: "Theo bài đọc: \"On Saturday, I was at the campsite in the countryside.\""
+      }
+    ];
+
+    const selectQuestions = [
+      {
+        id: 9,
+        part: 2,
+        before: "Bangkok was a ",
+        after: " and sunny city.",
+        options: ["big", "small"],
+        answer: "big",
+        explain: "Theo bài đọc: \"It was a big and sunny city.\""
+      },
+      {
+        id: 10,
+        part: 2,
+        before: "On Sunday last weekend, Nam was ",
+        after: ".",
+        options: ["on the beach", "in the mountains"],
+        answer: "on the beach",
+        explain: "Theo bài đọc: \"On Sunday, I was on the beach.\""
+      },
+      {
+        id: 16,
+        part: 3,
+        before: "A: Were you at the campsite yesterday? — B: Yes, ",
+        after: ".",
+        options: ["I was", "I wasn't"],
+        answer: "I was",
+        explain: "Trả lời khẳng định đi với \"Yes\" là \"I was\"."
+      },
+      {
+        id: 17,
+        part: 3,
+        before: "I was in ",
+        after: " last summer.",
+        options: ["Bangkok", "on the beach"],
+        answer: "Bangkok",
+        explain: "Giới từ \"in\" đi với tên thành phố (Bangkok)."
+      },
+      {
+        id: 18,
+        part: 3,
+        before: "A: Were you in the mountains last weekend? — B: No, I wasn't. I was ",
+        after: ".",
+        options: ["at the zoo", "zoo"],
+        answer: "at the zoo",
+        explain: "Cần đầy đủ cụm giới từ chỉ nơi chốn \"at the zoo\"."
+      },
+      {
+        id: 19,
+        part: 3,
+        before: "Where ",
+        after: " you last summer, Mai?",
+        options: ["was", "were"],
+        answer: "were",
+        explain: "Chủ ngữ \"you\" luôn đi với động từ to be quá khứ là \"were\"."
+      },
+      {
+        id: 20,
+        part: 3,
+        before: "A: Were you in Tokyo last summer? — B: No, I ",
+        after: ". I was in London.",
+        options: ["was", "wasn't"],
+        answer: "wasn't",
+        explain: "Trả lời phủ định đi với \"No\" là \"wasn't\"."
+      }
+    ];
+
+    const orderQuestions = [
+      {
+        id: 11,
+        words: ["you", "at", "Were", "yesterday", "the", "zoo", "?"],
+        answer: "Were you at the zoo yesterday?",
+        explain: "Cấu trúc câu hỏi Yes/No thì quá khứ đơn với \"Were you...\"."
+      },
+      {
+        id: 12,
+        words: ["in", "was", "I", "countryside", "the", "weekend", "last", "."],
+        answer: "I was in the countryside last weekend.",
+        explain: "Cấu trúc: Chủ ngữ + was + địa điểm + thời gian."
+      },
+      {
+        id: 13,
+        words: ["were", "summer", "Where", "you", "last", "?"],
+        answer: "Where were you last summer?",
+        explain: "Cấu trúc hỏi nơi chốn mùa hè trước."
+      },
+      {
+        id: 14,
+        words: ["in", "I", "Sydney", "was", "."],
+        answer: "I was in Sydney.",
+        explain: "Câu trả lời địa điểm đã đến."
+      },
+      {
+        id: 15,
+        words: ["London", "you", "Were", "in", "summer", "last", "?"],
+        answer: "Were you in London last summer?",
+        explain: "Câu hỏi Yes/No với \"Were you in [city]\"."
+      }
+    ];
+
+    const userOrders = {};
+    let isSubmitted = false;
+
+    // Timer & Anti-cheat tracking
+    let startTime = Date.now();
+    let timerInterval = null;
+    let cheatViolations = 0;
+    let cheatLogs = [];
+
+    function formatDuration(ms) {
+      const totalSec = Math.floor(ms / 1000);
+      const mins = Math.floor(totalSec / 60).toString().padStart(2, "0");
+      const secs = (totalSec % 60).toString().padStart(2, "0");
+      return `${mins}:${secs}`;
+    }
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        if (isSubmitted) return;
+        document.getElementById("timerDisplay").textContent =
+          "Thời gian làm bài: " + formatDuration(Date.now() - startTime);
+      }, 1000);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && !isSubmitted) {
+        cheatViolations++;
+        const timeStr = new Date().toLocaleTimeString("vi-VN");
+        cheatLogs.push(`Lần ${cheatViolations}: Rời tab lúc ${timeStr}`);
+        const el = document.getElementById("cheatDisplay");
+        el.textContent = `Giám sát: CẢNH BÁO (${cheatViolations} lần rời tab)`;
+        el.className = "badge-warn";
+      }
+    });
+
+    function renderQuiz() {
+      const p1 = document.getElementById("part1Container");
+      const p2 = document.getElementById("part2Container");
+      const p3Order = document.getElementById("part3OrderContainer");
+      const p3Select = document.getElementById("part3SelectContainer");
+
+      mcqQuestions.forEach(item => {
+        const block = document.createElement("div");
+        block.className = "question-block";
+        block.id = `q-block-${item.id}`;
+        block.innerHTML = `
+          <div class="q-title"><span class="q-badge">Câu ${item.id}</span>${item.q}</div>
+          <div class="options-grid">
+            ${item.options.map(opt => `
+              <label class="option-label">
+                <input type="radio" name="q${item.id}" value="${opt.key}">
+                <span><strong>${opt.key}.</strong> ${opt.text}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="feedback-box" id="fb-${item.id}"></div>
+        `;
+        if (item.part === 1) p1.appendChild(block);
+        else p2.appendChild(block);
+      });
+
+      selectQuestions.forEach(item => {
+        const block = document.createElement("div");
+        block.className = "question-block";
+        block.id = `q-block-${item.id}`;
+        block.innerHTML = `
+          <div class="q-title">
+            <span class="q-badge">Câu ${item.id}</span>
+            ${item.before}
+            <select class="inline-select" id="sel-${item.id}">
+              <option value="">-- chọn --</option>
+              ${item.options.map(opt => `<option value="${opt}">${opt}</option>`).join("")}
+            </select>
+            ${item.after}
+          </div>
+          <div class="feedback-box" id="fb-${item.id}"></div>
+        `;
+        if (item.part === 2) p2.appendChild(block);
+        else p3Select.appendChild(block);
+      });
+
+      orderQuestions.forEach(item => {
+        userOrders[item.id] = [];
+        const block = document.createElement("div");
+        block.className = "question-block";
+        block.id = `q-block-${item.id}`;
+        block.innerHTML = `
+          <div class="q-title"><span class="q-badge">Câu ${item.id}</span>Sắp xếp các từ sau thành câu hoàn chỉnh:</div>
+          <div class="order-answer-box" id="order-ans-${item.id}">
+            <span class="order-placeholder">Bấm các từ bên dưới để ghép câu...</span>
+          </div>
+          <div class="word-bank" id="order-bank-${item.id}"></div>
+          <div class="feedback-box" id="fb-${item.id}"></div>
+        `;
+        p3Order.appendChild(block);
+        renderOrderWords(item.id);
+      });
+    }
+
+    function renderOrderWords(qid) {
+      const item = orderQuestions.find(q => q.id === qid);
+      const ansBox = document.getElementById(`order-ans-${qid}`);
+      const bankBox = document.getElementById(`order-bank-${qid}`);
+      const chosenIndices = userOrders[qid];
+
+      ansBox.innerHTML = "";
+      if (chosenIndices.length === 0) {
+        ansBox.innerHTML = `<span class="order-placeholder">Bấm các từ bên dưới để ghép câu...</span>`;
+      } else {
+        chosenIndices.forEach((wordIdx, pos) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "word-chip in-answer";
+          btn.textContent = item.words[wordIdx];
+          btn.disabled = isSubmitted;
+          btn.onclick = () => {
+            if (isSubmitted) return;
+            userOrders[qid].splice(pos, 1);
+            renderOrderWords(qid);
+          };
+          ansBox.appendChild(btn);
+        });
+      }
+
+      bankBox.innerHTML = "";
+      item.words.forEach((w, idx) => {
+        if (!chosenIndices.includes(idx)) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "word-chip";
+          btn.textContent = w;
+          btn.disabled = isSubmitted;
+          btn.onclick = () => {
+            if (isSubmitted) return;
+            userOrders[qid].push(idx);
+            renderOrderWords(qid);
+          };
+          bankBox.appendChild(btn);
+        }
+      });
+    }
+
+    function buildSentence(words, indices) {
+      return indices
+        .map(i => words[i])
+        .join(" ")
+        .replace(/\s+([?.!,])/g, "$1")
+        .trim();
+    }
+
+    async function checkDuplicateSubmission(name, sClass) {
+      try {
+        const url = `${GOOGLE_SCRIPT_URL}?action=check&name=${encodeURIComponent(name)}&class=${encodeURIComponent(sClass)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        return data && data.status === "exists";
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function submitQuiz() {
+      const nameInput = document.getElementById("studentName");
+      const classInput = document.getElementById("studentClass");
+      const errorMsg = document.getElementById("errorMsg");
+      const btnSubmit = document.getElementById("btnSubmit");
+
+      const studentName = nameInput.value.trim();
+      const studentClass = classInput.value.trim();
+
+      if (!studentName || !studentClass) {
+        errorMsg.textContent = "Vui lòng nhập đầy đủ Họ và tên và chọn Lớp trước khi nộp bài!";
+        errorMsg.style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = "ĐANG KIỂM TRA...";
+
+      const isDup = await checkDuplicateSubmission(studentName, studentClass);
+      if (isDup) {
+        const proceed = confirm(
+          `Học sinh "${studentName}" (Lớp ${studentClass}) đã nộp bài trước đó trên hệ thống.\n` +
+          `Nếu nộp lại, giáo viên có thể lọc bỏ lần nộp thứ 2.\n\nBạn vẫn muốn nộp bài chứ?`
+        );
+        if (!proceed) {
+          btnSubmit.disabled = false;
+          btnSubmit.textContent = "NỘP BÀI";
+          return;
+        }
+      }
+
+      errorMsg.style.display = "none";
+      isSubmitted = true;
+      if (timerInterval) clearInterval(timerInterval);
+
+      const timeSpentStr = formatDuration(Date.now() - startTime);
+      let correctCount = 0;
+      const detailsMap = [];
+
+      // Check MCQ
+      mcqQuestions.forEach(item => {
+        const selected = document.querySelector(`input[name="q${item.id}"]:checked`);
+        const userAnsKey = selected ? selected.value : "";
+        const userOpt = item.options.find(o => o.key === userAnsKey);
+        const corrOpt = item.options.find(o => o.key === item.answer);
+        const isCorrect = userAnsKey === item.answer;
+        if (isCorrect) correctCount++;
+
+        detailsMap.push({
+          id: item.id,
+          questionPrompt: item.q,
+          studentAnswer: userOpt ? `${userOpt.key}. ${userOpt.text}` : "Chưa trả lời",
+          correctAnswer: corrOpt ? `${corrOpt.key}. ${corrOpt.text}` : item.answer,
+          isCorrect: isCorrect
+        });
+
+        const block = document.getElementById(`q-block-${item.id}`);
+        const fb = document.getElementById(`fb-${item.id}`);
+        block.classList.add(isCorrect ? "correct" : "incorrect");
+        fb.innerHTML = `${isCorrect ? "<strong>Chính xác!</strong>" : "<strong>Chưa đúng.</strong>"} Đáp án đúng: <strong>${item.answer}</strong>. ${item.explain}`;
+      });
+
+      // Check Select
+      selectQuestions.forEach(item => {
+        const sel = document.getElementById(`sel-${item.id}`);
+        const userAns = sel.value;
+        const isCorrect = userAns === item.answer;
+        if (isCorrect) correctCount++;
+
+        detailsMap.push({
+          id: item.id,
+          questionPrompt: `${item.before}_____${item.after}`,
+          studentAnswer: userAns || "Chưa trả lời",
+          correctAnswer: item.answer,
+          isCorrect: isCorrect
+        });
+
+        const block = document.getElementById(`q-block-${item.id}`);
+        const fb = document.getElementById(`fb-${item.id}`);
+        block.classList.add(isCorrect ? "correct" : "incorrect");
+        fb.innerHTML = `${isCorrect ? "<strong>Chính xác!</strong>" : "<strong>Chưa đúng.</strong>"} Đáp án đúng: <strong>${item.answer}</strong>. ${item.explain}`;
+      });
+
+      // Check Order
+      orderQuestions.forEach(item => {
+        const userSentence = buildSentence(item.words, userOrders[item.id]);
+        const isCorrect = userSentence.toLowerCase() === item.answer.toLowerCase();
+        if (isCorrect) correctCount++;
+
+        detailsMap.push({
+          id: item.id,
+          questionPrompt: `Sắp xếp: ${item.words.join(" / ")}`,
+          studentAnswer: userSentence || "Chưa trả lời",
+          correctAnswer: item.answer,
+          isCorrect: isCorrect
+        });
+
+        const block = document.getElementById(`q-block-${item.id}`);
+        const fb = document.getElementById(`fb-${item.id}`);
+        block.classList.add(isCorrect ? "correct" : "incorrect");
+        fb.innerHTML = `${isCorrect ? "<strong>Chính xác!</strong>" : "<strong>Chưa đúng.</strong>"} Đáp án đúng: <strong>${item.answer}</strong>. ${item.explain}`;
+        renderOrderWords(item.id);
+      });
+
+      // Sort details 1 -> 20
+      detailsMap.sort((a, b) => a.id - b.id);
+
+      // Disable all inputs
+      document.querySelectorAll("input, select").forEach(el => el.disabled = true);
+      btnSubmit.textContent = "ĐÃ NỘP BÀI";
+      document.getElementById("btnExit").style.display = "inline-block";
+
+      // Score
+      const numericScore = correctCount * 0.5;
+      const score = numericScore.toFixed(1).replace(/\.0$/, "");
+      let praise = "Cố gắng luyện tập thêm nhé!";
+      if (correctCount >= 18) praise = "Xuất sắc! Em làm bài rất giỏi!";
+      else if (correctCount >= 14) praise = "Rất tốt! Cố gắng phát huy nhé!";
+      else if (correctCount >= 10) praise = "Khá tốt! Ôn thêm một chút sẽ đạt điểm cao hơn.";
+
+      const cheatStatus = cheatViolations > 0
+        ? `CẢNH BÁO (${cheatViolations} vi phạm)`
+        : "An toàn (0 vi phạm)";
+      const cheatDetails = cheatLogs.length > 0
+        ? cheatLogs.join("; ")
+        : "Không có vi phạm";
+
+      document.getElementById("resName").textContent = studentName;
+      document.getElementById("resClass").textContent = studentClass;
+      document.getElementById("resCorrect").textContent = correctCount;
+      document.getElementById("resScore").textContent = score;
+      document.getElementById("resTimeSpent").textContent = timeSpentStr;
+      document.getElementById("resCheat").textContent = cheatStatus;
+      document.getElementById("resPraise").textContent = praise;
+      document.getElementById("summaryCard").style.display = "block";
+
+      const syncStatus = document.getElementById("syncStatus");
+
+      // Payload khớp 100% với code Google Apps Script (doPost)
+      const payload = {
+        studentName: studentName,
+        studentClass: studentClass,
+        submissionTime: new Date().toLocaleString("vi-VN"),
+        score: numericScore,
+        correctCount: correctCount,
+        totalQuestions: 20,
+        timeSpent: timeSpentStr,
+        cheatViolations: cheatViolations,
+        Trạng_Thái_Gian_Lận: cheatStatus,
+        cheatDetails: cheatDetails,
+        examTitle: EXAM_TITLE,
+        details: detailsMap.map(d => ({
+          isCorrect: d.isCorrect,
+          questionPrompt: d.questionPrompt,
+          studentAnswer: d.studentAnswer,
+          correctAnswer: d.correctAnswer
+        }))
+      };
+
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        syncStatus.textContent = "Đã gửi đầy đủ điểm và chi tiết 20 câu về Google Sheets!";
+      })
+      .catch((err) => {
+        console.error("Lỗi khi gửi điểm:", err);
+        syncStatus.textContent = "Không thể gửi kết quả tự động. Em hãy chụp màn hình gửi thầy nhé.";
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function exitQuiz() {
+      window.close();
+      setTimeout(() => {
+        document.getElementById("mainApp").style.display = "none";
+        document.getElementById("exitScreen").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 150);
+    }
+
+    renderQuiz();
+    startTimer();
+  </script>
+</body>
+</html>
